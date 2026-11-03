@@ -50,7 +50,9 @@ const datasetPath = argValue("dataset") || "eval/datasets/gpt4-report.v1.json";
 const dataset = JSON.parse(readFileSync(datasetPath, "utf8"));
 const compare = argValue("compare") && JSON.parse(readFileSync(argValue("compare"), "utf8"));
 
-const squash = (s) => s.toLowerCase().replace(/\s+/g, "");
+// Whitespace and table-cell separators (lib/pdf-tables.js) are ignored, so the
+// dataset's quotes match chunks from either PDF loader.
+const squash = (s) => s.toLowerCase().replace(/[\s|]+/g, "");
 const chromaUrl = process.env.CHROMA_URL || "http://localhost:8000";
 const store = new Chroma(createEmbeddings(), { collectionName: documentId, url: chromaUrl });
 

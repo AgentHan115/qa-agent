@@ -6,6 +6,7 @@
 import { llmConfig, embeddingConfig } from "./llm.js";
 import { CHUNK_SIZE, CHUNK_OVERLAP } from "../ingest.js";
 import { TOP_K } from "../pipeline/retrieve.js";
+import { tableAwareFromEnv } from "./pdf-tables.js";
 import { searchConfig } from "../search/index.js";
 import { INSTRUCTIONS } from "../pipeline/context.js";
 import { createHash } from "crypto";
@@ -82,7 +83,7 @@ export const describeRuntime = async () => {
   const info = {
     llm: { ...llm },
     embedding: { ...embedding },
-    retrieval: { top_k: TOP_K, chunk_size: CHUNK_SIZE, chunk_overlap: CHUNK_OVERLAP },
+    retrieval: { top_k: TOP_K, chunk_size: CHUNK_SIZE, chunk_overlap: CHUNK_OVERLAP, pdf_table_aware: tableAwareFromEnv() },
     web_search: searchConfig(),
     // Identifies the exact answer instructions without embedding them here.
     prompt: { instructions_sha1: createHash("sha1").update(INSTRUCTIONS).digest("hex").slice(0, 12) },

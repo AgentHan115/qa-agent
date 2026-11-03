@@ -77,7 +77,9 @@ if (!documentId) {
 }
 
 const sha1 = (s) => createHash("sha1").update(s).digest("hex");
-const squash = (s) => s.toLowerCase().replace(/\s+/g, "");
+// Whitespace and table-cell separators (lib/pdf-tables.js) are ignored, so the
+// dataset's quotes match chunks from either PDF loader.
+const squash = (s) => s.toLowerCase().replace(/[\s|]+/g, "");
 
 const loadJson = (path, what) => {
   const text = readFileSync(path, "utf8");

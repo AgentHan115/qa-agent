@@ -9,6 +9,7 @@ import { Chroma } from "@langchain/community/vectorstores/chroma";
 import { countVectors, deleteVectors } from "./lib/vectors.js";
 import { createEmbeddings } from "./lib/llm.js";
 import { forgetDocumentStore } from "./pipeline/retrieve.js";
+import { TableAwarePDFLoader, tableAwareFromEnv, tableHeaders, withTableHeaders } from "./lib/pdf-tables.js";
 
 const CHROMA_URL = process.env.CHROMA_URL || "http://localhost:8000";
 export const CHUNK_SIZE = 500;
@@ -36,18 +37,19 @@ export const ingestDocument = async (
   documentId,
   filePath,
   filename,
-  { embeddings = createEmbeddings() } = {}
+  { embeddings = createEmbeddings(), tableAware = tableAwareFromEnv() } = {}
 ) => {
-  // Step 1: Load PDF
-  const loader = new PDFLoader(filePath);
+  // Step 1: Load PDF (table-aware: cells separated, see lib/pdf-tables.js)
+  const loader = tableAware ? new TableAwarePDFLoader(filePath) : new PDFLoader(filePath);
   const docs = await loader.load();
 
-  // Step 2: Chunk the text
+  // Step 2: Chunk the text; table-aware chunks also get their table's caption and columns
   const splitter = new RecursiveCharacterTextSplitter({
     chunkSize: CHUNK_SIZE,
     chunkOverlap: CHUNK_OVERLAP,
   });
-  const chunks = await splitter.splitDocuments(docs);
+  const split = await splitter.splitDocuments(docs);
+  const chunks = tableAware ? withTableHeaders(split, tableHeaders(docs)) : split;
 
   // Step 3: Sanitize metadata — Chroma only accepts string, number, boolean, or null.
   // PDFLoader injects nested objects (e.g. pdf: { info: {...} }) that Chroma rejects.
