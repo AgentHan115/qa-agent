@@ -30,13 +30,19 @@
 //   --ids=P01,W05           only these questions
 //   --allow-draft           accept a dataset or web-evidence file that isn't APPROVED
 //   --out=<path>            default eval/frozen/contexts-<timestamp>.json
-//   --retriever=<name>      vector (default, what production does) or vector+bm25
+//   --retriever=<name>      vector (default, what production does), vector+bm25
 //                           (eval/retrievers.js: production's vector top-k plus the
-//                           best --keyword-k BM25 chunks not already included)
+//                           best --keyword-k BM25 chunks not already included) or
+//                           rrf (reciprocal rank fusion of the vector and BM25
+//                           top-50, keeping the top --rrf-k)
 //   --keyword-k=<n>         default 3, for --retriever=vector+bm25
+//   --rrf-k=<n>             default 8, for --retriever=rrf
 //   --web-from=<path>       reuse the web results (and their status) captured in an
 //                           earlier frozen file instead of searching, so only the
 //                           document retrieval differs between the two captures
+//   --web-from-document=<uuid>  with --web-from: the earlier capture was made on this
+//                           other collection of the same PDF (e.g. a re-ingestion
+//                           with different chunking); its web results are reused
 //   --rebuild-web           with --web-from: re-map the raw responses that capture
 //                           recorded (SerpAPI or Querit) at the current
 //                           SEARCH_SNIPPET_CHARS, instead of reusing its capped
@@ -57,7 +63,7 @@ import { ChromaClient } from "chromadb";
 
 import { prepareContext } from "../pipeline/answer.js";
 import { retrieveDocuments, TOP_K } from "../pipeline/retrieve.js";
-import { createVectorPlusKeywordRetriever } from "./retrievers.js";
+import { createRrfRetriever, createVectorPlusKeywordRetriever } from "./retrievers.js";
 import { INSTRUCTIONS } from "../pipeline/context.js";
 import { normalizeResult } from "../search/provider.js";
 import { createSerpApiProvider } from "../search/serpapi.js";
@@ -293,9 +299,11 @@ const git = (() => {
 // Document retriever under test; the default is production's.
 const retrieverName = argValue("retriever") || "vector";
 const keywordK = parseInt(argValue("keyword-k") || "3", 10);
+const rrfK = parseInt(argValue("rrf-k") || "8", 10);
 const RETRIEVERS = {
   vector: () => retrieveDocuments,
   "vector+bm25": () => createVectorPlusKeywordRetriever({ vectorK: TOP_K, keywordK }),
+  rrf: () => createRrfRetriever({ k: rrfK }),
 };
 if (!RETRIEVERS[retrieverName]) {
   console.error(`Unknown --retriever=${retrieverName} (expected: ${Object.keys(RETRIEVERS).join(", ")})`);
@@ -309,7 +317,8 @@ const webFrom = (() => {
   if (!webFromPath) return null;
   const text = readFileSync(webFromPath, "utf8");
   const earlier = JSON.parse(text);
-  if (earlier.documentId !== documentId || earlier.dataset?.sha1 !== dataset.sha1) {
+  const expectedDocument = argValue("web-from-document") || documentId;
+  if (earlier.documentId !== expectedDocument || earlier.dataset?.sha1 !== dataset.sha1) {
     console.error(`${webFromPath} was captured for a different document or dataset; refusing to reuse its web results.`);
     process.exit(1);
   }
@@ -317,6 +326,7 @@ const webFrom = (() => {
     path: webFromPath,
     sha256: createHash("sha256").update(text).digest("hex"),
     provider: earlier.config?.search?.provider ?? null,
+    documentId: earlier.documentId,
     byId: new Map(earlier.questions.map((q) => [q.id, q])),
   };
 })();
@@ -334,7 +344,7 @@ const rebuiltResults = (earlier) => {
 };
 
 console.log(
-  `Capturing ${questions.length} questions (retriever: ${retrieverName}${retrieverName === "vector" ? "" : `, keyword k ${keywordK}`}, top-k ${TOP_K}; ` +
+  `Capturing ${questions.length} questions (retriever: ${retrieverName}${retrieverName === "vector+bm25" ? `, keyword k ${keywordK}` : retrieverName === "rrf" ? `, rrf k ${rrfK}` : ""}, top-k ${TOP_K}; ` +
     (webFrom ? `web results from ${webFrom.path})` : `search: ${providerName}, budget ${timeoutMs} ms, ${attemptTimeoutMs} ms per attempt, ${retries} retries)`)
 );
 const records = [];
@@ -420,9 +430,9 @@ const output = {
     llm_model: llmConfig().model,
     embedding: embeddingConfig(),
     top_k: TOP_K,
-    retrieval: { method: retrieverName, vector_k: TOP_K, keyword_k: retrieverName === "vector" ? 0 : keywordK },
+    retrieval: { method: retrieverName, vector_k: TOP_K, keyword_k: retrieverName === "vector+bm25" ? keywordK : 0, ...(retrieverName === "rrf" ? { rrf_k: rrfK, rrf_depth: 50 } : {}) },
     search: webFrom
-      ? { replayed_from: webFrom.path, replayed_from_sha256: webFrom.sha256, provider: webFrom.provider, rebuilt_from_raw: rebuildWeb, snippet_chars: snippetChars, timeoutMs }
+      ? { replayed_from: webFrom.path, replayed_from_sha256: webFrom.sha256, replayed_from_document: webFrom.documentId, provider: webFrom.provider, rebuilt_from_raw: rebuildWeb, snippet_chars: snippetChars, timeoutMs }
       : { provider: providerName, transport: "direct (capture)", num, timeoutMs, attemptTimeoutMs, retries, snippet_chars: snippetChars },
   },
   system: INSTRUCTIONS,
