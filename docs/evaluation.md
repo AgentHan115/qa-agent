@@ -191,6 +191,37 @@ What this shows:
 
 Limits: n = 35 (10 need the web), one capture day, one grader, one run per arm. Blinding hides the arm labels but not the sources, whose style can hint at the arm.
 
+## Table-aware ingestion (2026-11-03): layer 2 measured, end to end pending
+
+**Why:** T04 blocked the 2026-10-22 candidate. The cause turned out to be PDF extraction. `PDFLoader` glues text items on the same line together, so a table row reads `AP Calculus BC4 (43rd - 59th)4 ...`. A chunk cut from a table also loses its caption and column names, so the model can't tell which model or column a number belongs to.
+
+**Change** ([server/lib/pdf-tables.js](../server/lib/pdf-tables.js), `4827547`, behind `PDF_TABLE_AWARE`, **off by default**):
+- Items on a line that are more than 11 pt apart are joined with ` | `.
+- Chunks that contain table cells get their page's table caption and first row as a header.
+- The eval's evidence matching now ignores `|` as well as whitespace, so the dataset's quotes match chunks from either loader. All 35 still resolve.
+
+**Layer 2** (document evidence in context, of 30; [baseline sweep](../server/results/retrieval-sweep-2026-11-03T08-52-06-455Z.json), [table-aware sweep](../server/results/retrieval-sweep-2026-11-03T08-52-08-846Z.json), both run at `4827547`). The baseline collection `4f6d1f1d` has 682 chunks; the table-aware collection `2f0a88f4` has 686.
+
+| Retriever | k = 3 | k = 5 | k = 8 | Tables (of 8) at k = 8 |
+|---|---|---|---|---|
+| Vector (production) | 15 → 17 | 17 → 19 | 20 → 21 | 5 → 7 |
+| BM25 | 17 → 20 | 19 → 20 | 21 → 24 | 3 → 6 |
+| **RRF** (vector + BM25 top-50, c = 60) | 16 → 20 | 19 → 22 | **20 → 25** | 4 → 7 |
+| Interleave | 17 → 19 | 20 → 22 | 23 → 24 | 5 → 6 |
+
+- **Vector top-5:** gains T03, T04 and M01; loses P03 (its evidence chunk moved from rank 5 to 6).
+- **RRF top-8:** gains P10, T03, T04, T05 and M04, with **no losses**. T04's evidence goes from not retrieved to rank 1.
+- **The baseline reproduces** vector k5 17 / k8 20 from 2026-10-22. BM25 and interleave are 1 lower than on 2026-10-22, because this sweep uses BM25's generic stopword list (the default since `3de3692`). The 2026-10-22 sweep also dropped "according" and "report", a list tuned to this dataset's phrasing.
+
+**End to end: planned, not run.** The plan and decision rules were committed before any answer existed ([plan](../server/results/table-rrf-2026-11-03.plan.md), `8e80679`):
+- **Arms:** `baseline` (vector top-5, the `querit@1500` capture) vs `table-rrf8` (table-aware chunks, RRF top-8, captured with `--retriever=rrf --web-from` the baseline capture so the web results are byte-identical).
+- **Replay and grading:** both arms on SGLang in the same server session, then one blind, shuffled 70-row sheet.
+- **Adopt `table-rrf8` only if** net ≥ +2 grounded-correct, ≤ 1 regression, and T04 isn't answered with figures that aren't AP Calculus BC results.
+
+**Until that run, production is unchanged:** `PDF_TABLE_AWARE` is off and retrieval is vector top-5. The 17 → 25 figure is about retrieval (layer 2) only, and it changes two things at once (chunk text and retriever, with 8 chunks instead of 5).
+
+**Limits:** the 11 pt gap and the caption pattern were chosen by looking at this PDF and may not carry over to others. Blinding hides the arm but not the sources: table chunks start with a `[Table N. ...]` header.
+
 ## Earlier results
 
 [scripts/eval.js](../server/scripts/eval.js) runs the dataset live through `/chat` and grades with an LLM judge. Its 2026-10-20 runs ([docs](../server/results/eval-2026-10-20T00-56-34-170Z.json), [web](../server/results/eval-2026-10-20T01-07-20-397Z.json), [hybrid](../server/results/eval-2026-10-20T01-20-53-949Z.json)) used the same Qwen3-8B as judge, which turned out **too lenient to trust**: it passed most "I don't know" answers and some wrong facts. Their judged pass rates (30/35, 23/35, 29/35) are not quality numbers. The retrieval metrics and latencies in those files are still valid.

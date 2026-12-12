@@ -1,6 +1,6 @@
 # Project Handoff — QA Agent (Hybrid Document + Web Q&A)
 
-Written 2026-10-19 and updated 2026-10-22 (Step 4 results), 2026-10-24 (retrieval round, SGLang) and 2026-10-26 (search API comparison) so a fresh Claude session can continue the work from the repository alone.
+Written 2026-10-19 and updated 2026-10-22 (Step 4 results), 2026-10-24 (retrieval round, SGLang), 2026-10-26 (search API comparison) and 2026-12-12 (table-aware ingestion, measured on 2026-11-03) so a fresh Claude session can continue the work from the repository alone.
 
 Facts are verified from the repo (code, commit messages, `server/results/`, README) unless marked **[conversation-only]**. Those come from earlier chat sessions, aren't recorded in the repo, and should be re-verified before you rely on them.
 
@@ -11,14 +11,15 @@ Facts are verified from the repo (code, commit messages, `server/results/`, READ
 1. **Read** this file, then [README.md](../README.md) (the integration guide) and [evaluation.md](evaluation.md) (method and results).
 2. **Check git state.** `main` holds the current work (fast-forwarded from `qa-agent-hardening` on 2026-10-25). The project as it was before this work is tag `original` (`e1a9a25`).
    - Tags: `original`, `baseline-dual`, `step1-hybrid`, `step2-reliability`.
-   - Last results commit when this was updated: `56843b7` (graded search API comparison).
-3. **Run the checks.** `npm test --prefix server` should give 91 pass. One integration test needs Chroma and the demo PDF, otherwise it's skipped. `CI=true npm test --prefix frontend` should give 4 pass.
+   - Last results commit when this was updated: `8e80679` (table-aware + RRF plan; pushed 2026-12-12). The last graded results are still `56843b7`.
+3. **Run the checks.** `npm test --prefix server` should give 91 pass (94 tests, 3 skipped; checked 2026-12-12). One integration test needs Chroma and the demo PDF, otherwise it's skipped. `CI=true npm test --prefix frontend` should give 4 pass.
 4. **Check the dataset:** `npm run eval:validate --prefix server` should print "All gold pages verified". It needs `sh server/scripts/fetch-demo-doc.sh` first.
-5. **Current state: Step 4, the retrieval round, the first SGLang round and the search API comparison are measured.**
+5. **Current state: Step 4, the retrieval round, the first SGLang round and the search API comparison are measured. Table-aware ingestion is measured at layer 2 only; its end-to-end run is planned but not run.**
    - Human-graded baseline: end-to-end **16/35** grounded-correct under the clarified rubric (20/35 in the first grading), **26/35** with gold evidence. Details in [§8](#8-benchmark-results-and-how-to-read-them).
    - Retrieval round: vector top-5 + BM25 top-3 met the decision rule (16 → 19) but **isn't shipped** because of a fabrication on T04.
    - SGLang on the RTX 4070 Ti SUPER: quality matches the Mac on 34/35 questions; throughput saturates at about 8 concurrent requests.
    - Search APIs: SerpAPI 17/35 vs Querit 18/35 at equal settings (no measurable difference); Querit with a 1,500-char snippet cap 21/35 (+3, no losses), so the documented default is now Querit @1500.
+   - Table-aware ingestion (2026-11-03, `PDF_TABLE_AWARE`, off by default): layer 2 with RRF top-8 goes from 20 to **25** of 30 with no losses, and T04's evidence ranks first. The end-to-end run (plan `server/results/table-rrf-2026-11-03.plan.md`) needs the GPU host. Until it passes, production is unchanged. Details in [§8](#table-aware-ingestion-2026-11-03-layer-2-only).
    - Next steps: [§11](#11-step-4-status-and-next-steps). SGLang: [§13](#13-sglang-experiment).
 6. **Local services:** `docker compose up -d postgres redis chroma`. Ollama runs on the host. Model setup: [§4](#4-runtime--model-setup).
    - [conversation-only] The previous session ran the API through a Claude preview config named `agentai-api` in `~/.claude/launch.json`, with cwd `server/`. Run it from `server/`, because `dotenv` reads `./.env`.
@@ -290,7 +291,31 @@ Full table and links in [evaluation.md](evaluation.md#retrieval-round-2026-10-22
 - **End to end** (capture `contexts-2026-10-22T23-17-04-429Z.json`, replay `87cc35b`, determinism 5/5):
   - First grading 20 → 19 (`93249c6`): not adopted.
   - Independent re-grade of both sides under the clarified rubric: 16 → 19, gaining P10, T03, U04 and M01 and losing U03. The pre-set rule (net ≥ +2, ≤ 1 regression) is met.
-- **Not shipped:** on T04 the extra BM25 chunk (p. 28, Table 8) turned a correct abstention into fabricated AP Calculus scores (66.7% / 57.8%). The decision is to wait for a precision fix (table-aware chunks or a reranker). Production retrieval is still vector top-5.
+- **Not shipped:** on T04 the extra BM25 chunk (p. 28, Table 8) turned a correct abstention into fabricated AP Calculus scores (66.7% / 57.8%). The decision is to wait for a precision fix (table-aware chunks or a reranker). Production retrieval is still vector top-5. The table-aware fix followed on 2026-11-03 (next section).
+
+### Table-aware ingestion (2026-11-03): layer 2 only
+
+Full table in [evaluation.md](evaluation.md#table-aware-ingestion-2026-11-03-layer-2-measured-end-to-end-pending).
+- **Cause of T04:** `PDFLoader` glues same-line items, so table cells run together, and a chunk cut from a table loses its caption and column names.
+- **Fix:**
+  - Code: [server/lib/pdf-tables.js](../server/lib/pdf-tables.js) (`4827547`), behind `PDF_TABLE_AWARE=true`, off by default.
+  - Items more than 11 pt apart are joined with ` | `, and table chunks get the page's caption and first row as a header.
+  - Changing it changes chunk text and IDs, so a document must be re-ingested.
+- **Collections:** baseline `4f6d1f1d` (682 chunks); table-aware `2f0a88f4` (686 chunks, ingested at `4827547`).
+- **Layer 2 (of 30):**
+  - vector top-5: 17 → 19 (gains T03, T04, M01; loses P03);
+  - **RRF top-8: 20 → 25** (gains P10, T03, T04, T05, M04; no losses).
+  - Sweeps are in `9de16de`.
+- **Tooling** (`8e80679`):
+  - `eval/retrievers.js` has `createRrfRetriever` (vector + BM25 top-50, c = 60).
+  - `capture-contexts.js` takes `--retriever=rrf`, `--rrf-k` and `--web-from-document`, so the web part can be reused byte for byte from another capture.
+- **Not run yet:** the end-to-end comparison in [table-rrf-2026-11-03.plan.md](../server/results/table-rrf-2026-11-03.plan.md).
+  - Arms: `baseline` vs `table-rrf8`, both replayed on SGLang in one session, graded blind in one 70-row sheet.
+  - Adopt only if net ≥ +2, ≤ 1 regression, and T04 isn't answered with non-AP-Calculus figures.
+- **Claim limits:**
+  - 17 → 25 / 20 → 25 is retrieval only, not answer quality.
+  - It changes chunk text and the retriever (and 5 → 8 chunks) at once.
+  - The 11 pt threshold was chosen on this PDF.
 
 ### SGLang (2026-10-24)
 
@@ -401,7 +426,13 @@ Each of these changes retrieval or answer behaviour, so it should be measured in
 
 **Update 2026-10-24:** steps 1, 2 (document part only) and 4 below are done; see §8 and §13. Open, in suggested order:
 1. **SGLang follow-ups:** (`max_tokens` 256 done 2026-10-25: see §8) measure what `--enable-deterministic-inference` costs; prompt-layout experiments for the radix cache.
-2. **Retrieval precision fix** (table-aware chunks or a reranker), then re-test the vector + BM25 candidate, T04 especially.
+2. **Retrieval precision fix:** table-aware chunks are built and measured at layer 2 (2026-11-03, §8). **Next action:** run the end-to-end plan in `server/results/table-rrf-2026-11-03.plan.md` on the GPU host:
+   - capture `table-rrf8`;
+   - replay both arms;
+   - grade the blind 70-row sheet;
+   - apply the decision rule.
+
+   A reranker stays deferred unless this fails.
 3. ~~Search API comparison~~ done 2026-10-26 (§8). Possible follow-up: a third provider (Tavily, Brave or Exa), and timezone-aware handling of Querit's `page_age`.
 4. **Generator fix / GPT-4o** (old step 3 below), unchanged.
 
