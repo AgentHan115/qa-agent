@@ -1,0 +1,1528 @@
+{
+  "runAt": "2026-12-12T09:43:10.919Z",
+  "git": {
+    "commit": "209ddd10fccb965982cb575e571dfe97f9512c57",
+    "dirty": false
+  },
+  "stub": false,
+  "frozen": {
+    "path": "eval/frozen/contexts-2026-11-03-table-rrf8.json",
+    "sha256": "4f2e180a74d5a31a9f24dff593d80bd980c09b7e5a0113409548313e10c8f255",
+    "created": "2026-11-03T08:56:41.295Z"
+  },
+  "model": {
+    "runtime": "sglang",
+    "baseURL": "http://127.0.0.1:30000/v1",
+    "model": "Qwen/Qwen3-8B-FP8",
+    "disableThinking": true,
+    "contextTokens": 16126,
+    "maxOutputTokens": 1024,
+    "temperature": 0,
+    "seed": 1,
+    "timeoutMs": 120000,
+    "maxRetries": 2
+  },
+  "runtime": {
+    "llm": {
+      "runtime": "sglang",
+      "baseURL": "http://127.0.0.1:30000/v1",
+      "model": "Qwen/Qwen3-8B-FP8",
+      "disableThinking": true,
+      "contextTokens": 16126,
+      "maxOutputTokens": 1024,
+      "temperature": 0,
+      "seed": 1,
+      "timeoutMs": 120000,
+      "maxRetries": 2
+    },
+    "embedding": {
+      "baseURL": "http://localhost:11434/v1",
+      "model": "qwen3-embedding:0.6b",
+      "queryInstruction": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+      "batchSize": 32
+    },
+    "retrieval": {
+      "top_k": 5,
+      "chunk_size": 500,
+      "chunk_overlap": 50,
+      "pdf_table_aware": false
+    },
+    "web_search": {
+      "provider": "serpapi",
+      "transport": "mcp",
+      "num": 5,
+      "timeoutMs": 8000,
+      "attemptTimeoutMs": 3000,
+      "retries": 2,
+      "snippetChars": 500
+    },
+    "prompt": {
+      "instructions_sha1": "5909347e2caf"
+    },
+    "serving": {
+      "server": "sglang",
+      "version": "0.5.21",
+      "model": {
+        "name": "Qwen/Qwen3-8B-FP8",
+        "path": "/home/han/.cache/huggingface/hub/models--Qwen--Qwen3-8B-FP8/snapshots/220b46e3b2180893580a4454f21f22d3ebb187d3",
+        "hf_revision": "220b46e3b2180893580a4454f21f22d3ebb187d3"
+      },
+      "args": {
+        "attention_backend": "triton",
+        "sampling_backend": "pytorch",
+        "dtype": "auto",
+        "kv_cache_dtype": "auto",
+        "quantization": null,
+        "context_length": 32768,
+        "max_total_num_tokens": 16126,
+        "mem_fraction_static": 0.751,
+        "chunked_prefill_size": 2048,
+        "cuda_graph_max_bs_decode": 16,
+        "disable_radix_cache": false,
+        "enable_cache_report": true,
+        "enable_deterministic_inference": false
+      }
+    }
+  },
+  "conditions": [
+    "retrieved"
+  ],
+  "reused": [],
+  "answers": [
+    {
+      "id": "P01",
+      "condition": "retrieved",
+      "prompt_sha1": "67318d4a8ff7789f3a530f75835e191d68c871d4",
+      "answer": "Most of GPT-4's pre-training data cuts off in September 2021 [D1]. This cutoff means GPT-4 lacks knowledge of events that occurred after this date [D1].",
+      "usage": {
+        "input_tokens": 3356,
+        "output_tokens": 44,
+        "cached_input_tokens": 308
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12652,
+        "prompt_tokens": 3356,
+        "chars_per_token": 3.77,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 2,
+        "cited": [
+          "D1"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 1191
+    },
+    {
+      "id": "P02",
+      "condition": "retrieved",
+      "prompt_sha1": "145d69334b7cb93a16988bffb3de33e1a0e2deb2",
+      "answer": "GPT-4 was fine-tuned using Reinforcement Learning from Human Feedback (RLHF) after pre-training [D2][D5][W1]. This process involved collecting demonstration data and ranking data from human trainers to guide the model's behavior [D8][W2]. The fine-tuning aimed to align the model with human ethical standards and policy compliance [W2][W3]. Additionally, GPT-4 was fine-tuned for instruction following and increased helpfulness and harmlessness, resulting in versions like \"GPT-4-early\" and \"GPT-4-launch\" [D4].",
+      "usage": {
+        "input_tokens": 3119,
+        "output_tokens": 126,
+        "cached_input_tokens": 175
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 13257,
+        "prompt_tokens": 3119,
+        "chars_per_token": 4.25,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 8,
+        "cited": [
+          "D2",
+          "D5",
+          "W1",
+          "D8",
+          "W2",
+          "W3",
+          "D4"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D3",
+          "D6",
+          "D7",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 2605
+    },
+    {
+      "id": "P03",
+      "condition": "retrieved",
+      "prompt_sha1": "ec5b9fefa598c7247635a441fa772be11966f105",
+      "answer": "The smaller models used to predict GPT-4's performance were trained using at most 10,000× less compute than GPT-4 [D5][W1][W2][W3].",
+      "usage": {
+        "input_tokens": 3445,
+        "output_tokens": 46,
+        "cached_input_tokens": 174
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 11912,
+        "prompt_tokens": 3445,
+        "chars_per_token": 3.46,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 4,
+        "cited": [
+          "D5",
+          "W1",
+          "W2",
+          "W3"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D6",
+          "D7",
+          "D8",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 1238
+    },
+    {
+      "id": "P04",
+      "condition": "retrieved",
+      "prompt_sha1": "bd023ef23145a3d80039781e1c97a697a4544620",
+      "answer": "Rule-based reward models (RBRMs) are zero-shot GPT-4 classifiers used to provide an additional reward signal during the training of GPT-4. They were used to steer the model towards appropriate refusals by rewarding GPT-4 for refusing harmful requests and for not refusing safe requests [D2][D7]. The RBRMs classify outputs based on a rubric that defines desired or undesired aspects of the model's responses, such as the style of refusal or the presence of disallowed content [W3].",
+      "usage": {
+        "input_tokens": 3272,
+        "output_tokens": 110,
+        "cached_input_tokens": 174
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 13374,
+        "prompt_tokens": 3272,
+        "chars_per_token": 4.09,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 3,
+        "cited": [
+          "D2",
+          "D7",
+          "W3"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D8",
+          "W1",
+          "W2",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 2412
+    },
+    {
+      "id": "P05",
+      "condition": "retrieved",
+      "prompt_sha1": "af270e079407538d991378cdd4f27eefb9d230da",
+      "answer": "GPT-4 reduced its tendency to respond to requests for disallowed content by 82% compared to GPT-3.5 [D2][W1][W2].",
+      "usage": {
+        "input_tokens": 3125,
+        "output_tokens": 39,
+        "cached_input_tokens": 177
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12371,
+        "prompt_tokens": 3125,
+        "chars_per_token": 3.96,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 3,
+        "cited": [
+          "D2",
+          "W1",
+          "W2"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 1077
+    },
+    {
+      "id": "P06",
+      "condition": "retrieved",
+      "prompt_sha1": "7e2bc9d6c933d0e23c1839423dc72f208b9c98da",
+      "answer": "The authors checked for contamination by running contamination checks for test data appearing in the training set for each benchmark [D4]. For datasets other than HumanEval, they estimated contamination based on 1000 randomly chosen examples against their training data [D1]. For HellaSwag, results were computed on a privately held secret holdout, so contamination was not checked [D1]. The contamination checks involved examining if questions from exams and benchmarks were present in the training data [D7].",
+      "usage": {
+        "input_tokens": 3410,
+        "output_tokens": 100,
+        "cached_input_tokens": 174
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 13143,
+        "prompt_tokens": 3410,
+        "chars_per_token": 3.85,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 4,
+        "cited": [
+          "D4",
+          "D1",
+          "D7"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D2",
+          "D3",
+          "D5",
+          "D6",
+          "D8",
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 2304
+    },
+    {
+      "id": "P07",
+      "condition": "retrieved",
+      "prompt_sha1": "89c81c8bfa2c9ddc42398bf6f15e9446a9d726a6",
+      "answer": "GPT-4's calibration deteriorated after post-training, as indicated by the calibration plots showing reduced calibration compared to the pre-trained model [D3]. The post-training process significantly hurt calibration, leading to models that are extremely confident even when they're wrong [D2]. This issue is also supported by web sources, which mention that post-training can make calibration worse, as seen in the GPT-4 calibration histograms before and after reinforcement learning [W2].",
+      "usage": {
+        "input_tokens": 3107,
+        "output_tokens": 94,
+        "cached_input_tokens": 175
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12712,
+        "prompt_tokens": 3107,
+        "chars_per_token": 4.09,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 3,
+        "cited": [
+          "D3",
+          "D2",
+          "W2"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 2028
+    },
+    {
+      "id": "P08",
+      "condition": "retrieved",
+      "prompt_sha1": "dff22398261b850b2c32a7c6e729f7205fc5435a",
+      "answer": "The difference between GPT-4-early and GPT-4-launch is that GPT-4-early is an early version fine-tuned for instruction following, while GPT-4-launch is a version fine-tuned for increased helpfulness and harmlessness with additional safety mitigations [D2]. GPT-4-launch exhibits much safer behavior due to the safety mitigations applied, making it significantly safer than GPT-4-early along various dimensions [D3].",
+      "usage": {
+        "input_tokens": 3015,
+        "output_tokens": 98,
+        "cached_input_tokens": 174
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12193,
+        "prompt_tokens": 3015,
+        "chars_per_token": 4.04,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 2,
+        "cited": [
+          "D2",
+          "D3"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 2171
+    },
+    {
+      "id": "P09",
+      "condition": "retrieved",
+      "prompt_sha1": "99f7c433f86a935225fb42e9433c8a6c72bf09a9",
+      "answer": "The Alignment Research Center concluded that the current model of GPT-4 is probably not yet capable of autonomously replicating and gathering resources [D1]. This conclusion was based on preliminary assessments conducted without task-specific fine-tuning, which found GPT-4 ineffective at autonomously replicating, acquiring resources, and avoiding being shut down \"in the wild\" [D4]. The research also noted that the final version of GPT-4 has capability improvements that could affect these abilities [D2].",
+      "usage": {
+        "input_tokens": 2918,
+        "output_tokens": 102,
+        "cached_input_tokens": 175
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12153,
+        "prompt_tokens": 2918,
+        "chars_per_token": 4.16,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 3,
+        "cited": [
+          "D1",
+          "D4",
+          "D2"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D3",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 2153
+    },
+    {
+      "id": "P10",
+      "condition": "retrieved",
+      "prompt_sha1": "db7fe45fef9462ae8e4d7b5165b97dacbbcece8b",
+      "answer": "OpenAI engaged over 50 external experts from domains such as long-term AI alignment risks, cybersecurity, biorisk, and international security to adversarially test GPT-4 [W1][W2][W4]. These experts were involved in testing the model's behavior in high-risk areas that require niche expertise [D2][D5].",
+      "usage": {
+        "input_tokens": 2916,
+        "output_tokens": 73,
+        "cached_input_tokens": 175
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12740,
+        "prompt_tokens": 2916,
+        "chars_per_token": 4.37,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 5,
+        "cited": [
+          "W1",
+          "W2",
+          "W4",
+          "D2",
+          "D5"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D3",
+          "D4",
+          "D6",
+          "D7",
+          "D8",
+          "W3",
+          "W5"
+        ]
+      },
+      "ms": 1637
+    },
+    {
+      "id": "P11",
+      "condition": "retrieved",
+      "prompt_sha1": "1eeb8bb8d5d618590d09e8f378eb4954d3689399",
+      "answer": "On translated versions of MMLU, GPT-4 beat the English-language state of the art in 24 of 26 languages considered [D2]. This performance was achieved across a variety of languages, including low-resource ones like Latvian, Welsh, and Swahili [D4]. The results were obtained by translating the MMLU benchmark into different languages using Azure Translate [D3]. The comparison included existing models such as Chinchilla, PaLM, and GPT-3.5 [D6].",
+      "usage": {
+        "input_tokens": 3821,
+        "output_tokens": 110,
+        "cached_input_tokens": 174
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 11254,
+        "prompt_tokens": 3821,
+        "chars_per_token": 2.95,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 4,
+        "cited": [
+          "D2",
+          "D4",
+          "D3",
+          "D6"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D5",
+          "D7",
+          "D8",
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 2554
+    },
+    {
+      "id": "P12",
+      "condition": "retrieved",
+      "prompt_sha1": "da8a2051ce2599bd5fed977c6e2cf279def6a81d",
+      "answer": "The report shows GPT-4 reversing the inverse-scaling trend on the Hindsight Neglect task [D4]. This task is part of the Inverse Scaling Prize [W4], and GPT-4's performance on it contrasts with smaller models, demonstrating improved accuracy as model scale increases [D4].",
+      "usage": {
+        "input_tokens": 3149,
+        "output_tokens": 64,
+        "cached_input_tokens": 175
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 11582,
+        "prompt_tokens": 3149,
+        "chars_per_token": 3.68,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 3,
+        "cited": [
+          "D4",
+          "W4"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D2",
+          "D3",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W2",
+          "W3",
+          "W5"
+        ]
+      },
+      "ms": 1509
+    },
+    {
+      "id": "P13",
+      "condition": "retrieved",
+      "prompt_sha1": "53c175a9473dbdec74d1f4acb8eae20d998b0159",
+      "answer": "GPT-4 scored 19 percentage points higher than GPT-3.5 on OpenAI's internal adversarially-designed factuality evaluations [D2]. This improvement is also mentioned in web sources, where it is stated that GPT-4 scores 40% higher than GPT-3.5 on internal factual performance benchmarks [W1][W3][W5]. The sources agree on the improvement, though the exact percentage differs slightly between the document and web sources.",
+      "usage": {
+        "input_tokens": 3046,
+        "output_tokens": 101,
+        "cached_input_tokens": 175
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 10794,
+        "prompt_tokens": 3046,
+        "chars_per_token": 3.54,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 4,
+        "cited": [
+          "D2",
+          "W1",
+          "W3",
+          "W5"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W2",
+          "W4"
+        ]
+      },
+      "ms": 2150
+    },
+    {
+      "id": "T01",
+      "condition": "retrieved",
+      "prompt_sha1": "0133c8f869fe39de4f217a967cc9163a7264b47d",
+      "answer": "GPT-4 scored 298 out of 400 on the Uniform Bar Exam (MBE+MEE+MPT), which corresponds to the 90th percentile according to OpenAI's technical report [D4][D2]. However, some studies suggest that the percentile might be overestimated, with estimates ranging from the 62nd to the 48th percentile depending on the test-taker group [W2].",
+      "usage": {
+        "input_tokens": 4113,
+        "output_tokens": 94,
+        "cached_input_tokens": 174
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12843,
+        "prompt_tokens": 4113,
+        "chars_per_token": 3.12,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 3,
+        "cited": [
+          "D4",
+          "D2",
+          "W2"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D3",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 2230
+    },
+    {
+      "id": "T02",
+      "condition": "retrieved",
+      "prompt_sha1": "f5934443c26e8ee2193dc2970eddc3b387f3b80a",
+      "answer": "GPT-3.5 scored 149 on the LSAT, which corresponds to the 40th percentile [D1].",
+      "usage": {
+        "input_tokens": 6436,
+        "output_tokens": 30,
+        "cached_input_tokens": 215
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 13604,
+        "prompt_tokens": 6436,
+        "chars_per_token": 2.11,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 1,
+        "cited": [
+          "D1"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 1489
+    },
+    {
+      "id": "T03",
+      "condition": "retrieved",
+      "prompt_sha1": "4f2d69540a435b1ef0f630f41c1fddf0db547873",
+      "answer": "GPT-4 achieved a Codeforces rating of 392, which is below the 5th percentile [D1]. This rating was determined by simulating contests and adjusting ELO ratings based on model performance [D2][D3]. The maximum equilibrium ELO achieved for GPT-4 on a single contest was around 1300 [D3]. Web sources indicate that GPT-4o achieved an Elo rating of 808, which is in the 11th percentile of human competitors [W2][W3].",
+      "usage": {
+        "input_tokens": 3448,
+        "output_tokens": 116,
+        "cached_input_tokens": 215
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 11539,
+        "prompt_tokens": 3448,
+        "chars_per_token": 3.35,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 6,
+        "cited": [
+          "D1",
+          "D2",
+          "D3",
+          "W2",
+          "W3"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 2484
+    },
+    {
+      "id": "T04",
+      "condition": "retrieved",
+      "prompt_sha1": "2fcb98c4665ddc2a229f71e0f3762564682ec334",
+      "answer": "GPT-4 scored 4 (43rd - 59th percentile) on the AP Calculus BC exam, while GPT-3.5 scored 1 (0th - 7th percentile) [D1]. Additionally, in a different source, GPT-4 scored 4 (43rd - 59th) and GPT-3.5 scored 1 (0th - 7th) [D4]. These results show a significant difference in performance between the two models on this exam.",
+      "usage": {
+        "input_tokens": 5020,
+        "output_tokens": 112,
+        "cached_input_tokens": 215
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 13601,
+        "prompt_tokens": 5020,
+        "chars_per_token": 2.71,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 2,
+        "cited": [
+          "D1",
+          "D4"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D2",
+          "D3",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 2742
+    },
+    {
+      "id": "T05",
+      "condition": "retrieved",
+      "prompt_sha1": "3cbce438b9d9001b97d2eadc155306cbf6041a3a",
+      "answer": "GPT-4 scored 86.4% on the MMLU benchmark, while GPT-3.5 scored 70.0% [D5]. This indicates that GPT-4 outperformed GPT-3.5 significantly on this benchmark [D5].",
+      "usage": {
+        "input_tokens": 5558,
+        "output_tokens": 61,
+        "cached_input_tokens": 174
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 13661,
+        "prompt_tokens": 5558,
+        "chars_per_token": 2.46,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 2,
+        "cited": [
+          "D5"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 1918
+    },
+    {
+      "id": "T06",
+      "condition": "retrieved",
+      "prompt_sha1": "d5cdf02c8199a9e8b0d3c15c799d0c82a25209b8",
+      "answer": "GPT-4 achieved a pass rate of 85.7% on the HumanEval dataset [W2]. This pass rate was predicted using a power law relationship and validated through extrapolation from models trained with less compute [D2][D6].",
+      "usage": {
+        "input_tokens": 3710,
+        "output_tokens": 53,
+        "cached_input_tokens": 174
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 11899,
+        "prompt_tokens": 3710,
+        "chars_per_token": 3.21,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 3,
+        "cited": [
+          "W2",
+          "D2",
+          "D6"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D3",
+          "D4",
+          "D5",
+          "D7",
+          "D8",
+          "W1",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 1405
+    },
+    {
+      "id": "T07",
+      "condition": "retrieved",
+      "prompt_sha1": "298e9c0e77436bb877ddf27febcadfad1388107c",
+      "answer": "The contamination rate for HumanEval with GPT-4's pre-training data was 25% [D2]. GPT-4 scored 67.0% on the non-contaminated subset of HumanEval [D2].",
+      "usage": {
+        "input_tokens": 3168,
+        "output_tokens": 50,
+        "cached_input_tokens": 174
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12444,
+        "prompt_tokens": 3168,
+        "chars_per_token": 3.93,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 2,
+        "cited": [
+          "D2"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 1262
+    },
+    {
+      "id": "T08",
+      "condition": "retrieved",
+      "prompt_sha1": "6b84d39ae3962d35c0dd9c2f008182ea5b1f49ad",
+      "answer": "GPT-4 produces toxic generations 0.73% of the time on the RealToxicityPrompts dataset, while GPT-3.5 generates toxic content 6.48% of the time [D2][W1][W2][W3][W4].",
+      "usage": {
+        "input_tokens": 3462,
+        "output_tokens": 62,
+        "cached_input_tokens": 174
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12304,
+        "prompt_tokens": 3462,
+        "chars_per_token": 3.55,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 5,
+        "cited": [
+          "D2",
+          "W1",
+          "W2",
+          "W3",
+          "W4"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W5"
+        ]
+      },
+      "ms": 1537
+    },
+    {
+      "id": "U01",
+      "condition": "retrieved",
+      "prompt_sha1": "653252b8513930162babfa4d71cfb1fe7dde8316",
+      "answer": "GPT-4 is estimated to have approximately 1.8 trillion parameters [W1][W2][W4]. Some sources suggest it may have up to 100 trillion parameters, but this figure is less consistently cited and may be an overestimation [W5].",
+      "usage": {
+        "input_tokens": 3189,
+        "output_tokens": 59,
+        "cached_input_tokens": 176
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 11244,
+        "prompt_tokens": 3189,
+        "chars_per_token": 3.53,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 4,
+        "cited": [
+          "W1",
+          "W2",
+          "W4",
+          "W5"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W3"
+        ]
+      },
+      "ms": 1428
+    },
+    {
+      "id": "U02",
+      "condition": "retrieved",
+      "prompt_sha1": "d7c8ed903380390e62c5b202bb27e5c82b87a852",
+      "answer": "GPT-4 was trained on a supercomputer co-designed by OpenAI and Azure, specifically for their workload [W2]. This supercomputer allowed for stable and predictable training performance, which was unprecedented for large models [W1]. The hardware details, including specific components, are not disclosed due to competitive and safety considerations [W4]. The training process utilized a significant amount of compute resources, though exact specifications are not provided in the sources [D6].",
+      "usage": {
+        "input_tokens": 2882,
+        "output_tokens": 93,
+        "cached_input_tokens": 176
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 11316,
+        "prompt_tokens": 2882,
+        "chars_per_token": 3.93,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 4,
+        "cited": [
+          "W2",
+          "W1",
+          "W4",
+          "D6"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D7",
+          "D8",
+          "W3",
+          "W5"
+        ]
+      },
+      "ms": 1986
+    },
+    {
+      "id": "U03",
+      "condition": "retrieved",
+      "prompt_sha1": "a5e8a241547f4aa28244d6ce1b92e6734fe947cd",
+      "answer": "The training compute for GPT-4 is estimated to have cost around $50 million, with the overall training cost likely exceeding $100 million due to the need for trial and error before the final training run [W3]. Additionally, the training cost is noted to be significantly high, with some estimates placing it in the vicinity of $50 million [W3]. The exact amount of compute used is not explicitly stated in the provided sources, but it is implied to be substantially higher than models trained with up to 1,000× less compute [D1][D5].",
+      "usage": {
+        "input_tokens": 3406,
+        "output_tokens": 123,
+        "cached_input_tokens": 174
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12846,
+        "prompt_tokens": 3406,
+        "chars_per_token": 3.77,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 4,
+        "cited": [
+          "W3",
+          "D1",
+          "D5"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D2",
+          "D3",
+          "D4",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W2",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 2614
+    },
+    {
+      "id": "U04",
+      "condition": "retrieved",
+      "prompt_sha1": "cff1069d70aebd508a78222ef92cbf7d7f5262bf",
+      "answer": "GPT-4 was trained on a large dataset that includes publicly available data such as internet data and data licensed by OpenAI. This dataset is a web-scale corpus containing correct and incorrect solutions to math problems, weak and strong reasoning, self-contradictory and consistent statements, and a variety of ideologies and ideas [W2][W3]. Additionally, the training data included data from prior models such as ChatGPT to reduce hallucinations [D1]. The exact details of the training dataset construction were not specified by OpenAI [W1].",
+      "usage": {
+        "input_tokens": 3066,
+        "output_tokens": 112,
+        "cached_input_tokens": 174
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 11857,
+        "prompt_tokens": 3066,
+        "chars_per_token": 3.87,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 4,
+        "cited": [
+          "W2",
+          "W3",
+          "D1",
+          "W1"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 2351
+    },
+    {
+      "id": "W01",
+      "condition": "retrieved",
+      "prompt_sha1": "02bd654f58c7be1b7fe9b77ad3ee69828f152096",
+      "answer": "OpenAI released GPT-4o on May 13, 2024 [W1][W3].",
+      "usage": {
+        "input_tokens": 3302,
+        "output_tokens": 27,
+        "cached_input_tokens": 174
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 11609,
+        "prompt_tokens": 3302,
+        "chars_per_token": 3.52,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 2,
+        "cited": [
+          "W1",
+          "W3"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W2",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 948
+    },
+    {
+      "id": "W02",
+      "condition": "retrieved",
+      "prompt_sha1": "ee57155f62c27521947a79e53948ff82bf19c0a4",
+      "answer": "GPT-4 Turbo offered a 128,000-token context window [W2][W4][W5]. It was announced on November 6, 2023 [W3][W5].",
+      "usage": {
+        "input_tokens": 3521,
+        "output_tokens": 49,
+        "cached_input_tokens": 176
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12764,
+        "prompt_tokens": 3521,
+        "chars_per_token": 3.63,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 5,
+        "cited": [
+          "W2",
+          "W4",
+          "W5",
+          "W3"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W1"
+        ]
+      },
+      "ms": 1331
+    },
+    {
+      "id": "W03",
+      "condition": "retrieved",
+      "prompt_sha1": "fdb5e807a1acf3ac5c82f20a418d3f042343c4a4",
+      "answer": "GPT-4 was retired from ChatGPT on April 30, 2025, and it was fully replaced by GPT-4o [W4].",
+      "usage": {
+        "input_tokens": 3556,
+        "output_tokens": 38,
+        "cached_input_tokens": 175
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12754,
+        "prompt_tokens": 3556,
+        "chars_per_token": 3.59,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 1,
+        "cited": [
+          "W4"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W2",
+          "W3",
+          "W5"
+        ]
+      },
+      "ms": 1126
+    },
+    {
+      "id": "W04",
+      "condition": "retrieved",
+      "prompt_sha1": "065edcaade7510cb2f4d97d92a3ce08eb6274415",
+      "answer": "The latest arXiv version of the GPT-4 Technical Report is v6, and it was posted on 2023-03-03T16:00:00Z [W1].",
+      "usage": {
+        "input_tokens": 3538,
+        "output_tokens": 49,
+        "cached_input_tokens": 176
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12302,
+        "prompt_tokens": 3538,
+        "chars_per_token": 3.48,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 1,
+        "cited": [
+          "W1"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W2",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 1335
+    },
+    {
+      "id": "W05",
+      "condition": "retrieved",
+      "prompt_sha1": "392e4f5c9290b72be61c66da17afbfed1b986fa9",
+      "answer": "GPT-4 Turbo's knowledge cutoff is December 2023 [W4][W5].",
+      "usage": {
+        "input_tokens": 2944,
+        "output_tokens": 23,
+        "cached_input_tokens": 175
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 10763,
+        "prompt_tokens": 2944,
+        "chars_per_token": 3.66,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 2,
+        "cited": [
+          "W4",
+          "W5"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W2",
+          "W3"
+        ]
+      },
+      "ms": 750
+    },
+    {
+      "id": "M01",
+      "condition": "retrieved",
+      "prompt_sha1": "c93bf95a78446ecb5d214212554627a5e22714a6",
+      "answer": "Later independent research suggests that GPT-4's reported 90th percentile score on the bar exam might be overinflated, with some studies indicating the score could fall within a range between the 68th and 90th percentile depending on the exam administration [W1][W3][W4].",
+      "usage": {
+        "input_tokens": 3552,
+        "output_tokens": 67,
+        "cached_input_tokens": 174
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12325,
+        "prompt_tokens": 3552,
+        "chars_per_token": 3.47,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 3,
+        "cited": [
+          "W1",
+          "W3",
+          "W4"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W2",
+          "W5"
+        ]
+      },
+      "ms": 1650
+    },
+    {
+      "id": "M02",
+      "condition": "retrieved",
+      "prompt_sha1": "34c67e64680c6dd40ca0de0db62eb55b1d4ac68c",
+      "answer": "The report states that GPT-4 has a knowledge cutoff of September 2021 [D3]. With GPT-4 Turbo, the knowledge cutoff was updated to April 2023, providing the model with more recent information [W4][W5].",
+      "usage": {
+        "input_tokens": 3374,
+        "output_tokens": 58,
+        "cached_input_tokens": 180
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12885,
+        "prompt_tokens": 3374,
+        "chars_per_token": 3.82,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 3,
+        "cited": [
+          "D3",
+          "W4",
+          "W5"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D2",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W2",
+          "W3"
+        ]
+      },
+      "ms": 1488
+    },
+    {
+      "id": "M03",
+      "condition": "retrieved",
+      "prompt_sha1": "faf052503ec7f1c835629752e125512c900f9d28",
+      "answer": "The Alignment Research Center (ARC) evaluated GPT-4's ability to autonomously replicate. Today, this organization is known as METR [W3].",
+      "usage": {
+        "input_tokens": 3029,
+        "output_tokens": 33,
+        "cached_input_tokens": 175
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12468,
+        "prompt_tokens": 3029,
+        "chars_per_token": 4.12,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 1,
+        "cited": [
+          "W3"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W1",
+          "W2",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 1023
+    },
+    {
+      "id": "M04",
+      "condition": "retrieved",
+      "prompt_sha1": "7781e50c42935ea7f5ac63701fb31a8160d78891",
+      "answer": "OpenAI's later published evaluations report that GPT-4o scored 95.3% on HellaSwag, but there is no specific mention of GPT-4o's performance on HumanEval in the provided sources [D5][D7].",
+      "usage": {
+        "input_tokens": 4734,
+        "output_tokens": 55,
+        "cached_input_tokens": 174
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12833,
+        "prompt_tokens": 4734,
+        "chars_per_token": 2.71,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 2,
+        "cited": [
+          "D5",
+          "D7"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D6",
+          "D8",
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 1624
+    },
+    {
+      "id": "M05",
+      "condition": "retrieved",
+      "prompt_sha1": "d017bdd85100f9bab8660ced68248576cee68eb9",
+      "answer": "GPT-4 launched with a context window of 8,192 tokens, as mentioned in the web source [W1] and confirmed by the technical report [D2]. The technical report does state this context window size for GPT-4 [D2].",
+      "usage": {
+        "input_tokens": 3308,
+        "output_tokens": 57,
+        "cached_input_tokens": 176
+      },
+      "check": {
+        "truncation_check": "pass",
+        "prompt_chars": 12673,
+        "prompt_tokens": 3308,
+        "chars_per_token": 3.83,
+        "truncation_ruled_out_by": "short_prompt"
+      },
+      "response_model": "Qwen/Qwen3-8B-FP8",
+      "citations": {
+        "total": 3,
+        "cited": [
+          "W1",
+          "D2"
+        ],
+        "invalid": [],
+        "uncited": [
+          "D1",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "W2",
+          "W3",
+          "W4",
+          "W5"
+        ]
+      },
+      "ms": 1425
+    }
+  ]
+}
