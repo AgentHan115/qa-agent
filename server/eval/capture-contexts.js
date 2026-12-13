@@ -30,11 +30,13 @@
 //   --ids=P01,W05           only these questions
 //   --allow-draft           accept a dataset or web-evidence file that isn't APPROVED
 //   --out=<path>            default eval/frozen/contexts-<timestamp>.json
-//   --retriever=<name>      vector (default, what production does), vector+bm25
-//                           (eval/retrievers.js: production's vector top-k plus the
-//                           best --keyword-k BM25 chunks not already included) or
-//                           rrf (reciprocal rank fusion of the vector and BM25
-//                           top-50, keeping the top --rrf-k)
+//   --retriever=<name>      vector (default, so earlier captures can be repeated;
+//                           production used it until 2026-12-12: vector top --vector-k),
+//                           vector+bm25 (eval/retrievers.js: vector top --vector-k plus
+//                           the best --keyword-k BM25 chunks not already included) or
+//                           rrf (production since 2026-12-12: reciprocal rank fusion
+//                           of the vector and BM25 top-50, keeping the top --rrf-k)
+//   --vector-k=<n>          default 5, for --retriever=vector and vector+bm25
 //   --keyword-k=<n>         default 3, for --retriever=vector+bm25
 //   --rrf-k=<n>             default 8, for --retriever=rrf
 //   --web-from=<path>       reuse the web results (and their status) captured in an
@@ -62,7 +64,7 @@ import { dirname } from "path";
 import { ChromaClient } from "chromadb";
 
 import { prepareContext } from "../pipeline/answer.js";
-import { retrieveDocuments, TOP_K } from "../pipeline/retrieve.js";
+import { retrieveVector } from "../pipeline/retrieve.js";
 import { createRrfRetriever, createVectorPlusKeywordRetriever } from "./retrievers.js";
 import { INSTRUCTIONS } from "../pipeline/context.js";
 import { normalizeResult } from "../search/provider.js";
@@ -296,13 +298,15 @@ const git = (() => {
   }
 })();
 
-// Document retriever under test; the default is production's.
+// Document retriever under test. The default is vector top-5, what production
+// did before 2026-12-12, so earlier captures stay repeatable.
 const retrieverName = argValue("retriever") || "vector";
+const vectorK = parseInt(argValue("vector-k") || "5", 10);
 const keywordK = parseInt(argValue("keyword-k") || "3", 10);
 const rrfK = parseInt(argValue("rrf-k") || "8", 10);
 const RETRIEVERS = {
-  vector: () => retrieveDocuments,
-  "vector+bm25": () => createVectorPlusKeywordRetriever({ vectorK: TOP_K, keywordK }),
+  vector: () => (question, documentId, meta) => retrieveVector(question, documentId, meta, vectorK),
+  "vector+bm25": () => createVectorPlusKeywordRetriever({ vectorK, keywordK }),
   rrf: () => createRrfRetriever({ k: rrfK }),
 };
 if (!RETRIEVERS[retrieverName]) {
@@ -344,7 +348,7 @@ const rebuiltResults = (earlier) => {
 };
 
 console.log(
-  `Capturing ${questions.length} questions (retriever: ${retrieverName}${retrieverName === "vector+bm25" ? `, keyword k ${keywordK}` : retrieverName === "rrf" ? `, rrf k ${rrfK}` : ""}, top-k ${TOP_K}; ` +
+  `Capturing ${questions.length} questions (retriever: ${retrieverName}${retrieverName === "vector+bm25" ? `, keyword k ${keywordK}` : retrieverName === "rrf" ? `, rrf k ${rrfK}` : ""}, vector k ${vectorK}; ` +
     (webFrom ? `web results from ${webFrom.path})` : `search: ${providerName}, budget ${timeoutMs} ms, ${attemptTimeoutMs} ms per attempt, ${retries} retries)`)
 );
 const records = [];
@@ -429,8 +433,8 @@ const output = {
   config: {
     llm_model: llmConfig().model,
     embedding: embeddingConfig(),
-    top_k: TOP_K,
-    retrieval: { method: retrieverName, vector_k: TOP_K, keyword_k: retrieverName === "vector+bm25" ? keywordK : 0, ...(retrieverName === "rrf" ? { rrf_k: rrfK, rrf_depth: 50 } : {}) },
+    top_k: retrieverName === "rrf" ? rrfK : retrieverName === "vector+bm25" ? vectorK + keywordK : vectorK,
+    retrieval: { method: retrieverName, vector_k: vectorK, keyword_k: retrieverName === "vector+bm25" ? keywordK : 0, ...(retrieverName === "rrf" ? { rrf_k: rrfK, rrf_depth: 50 } : {}) },
     search: webFrom
       ? { replayed_from: webFrom.path, replayed_from_sha256: webFrom.sha256, replayed_from_document: webFrom.documentId, provider: webFrom.provider, rebuilt_from_raw: rebuildWeb, snippet_chars: snippetChars, timeoutMs }
       : { provider: providerName, transport: "direct (capture)", num, timeoutMs, attemptTimeoutMs, retries, snippet_chars: snippetChars },

@@ -34,7 +34,7 @@ flowchart TB
     UI["React UI"] -->|"GET /chat/stream?mode=hybrid"| API["Express API<br/>validation · cancel on disconnect"]
     API --> R & S
     subgraph P["server/pipeline (one request)"]
-        R["Retrieve<br/>embed question → Chroma top-5"]
+        R["Retrieve<br/>vector + BM25 → RRF top-8"]
         S["Search via MCP<br/>8 s budget · ≤2 retries"]
         C["Build context<br/>[D#] chunks + [W#] results"]
         L["One LLM call<br/>context-size guards"]
@@ -52,7 +52,7 @@ flowchart TB
 For a `hybrid` question:
 
 1. **Retrieval and search run in parallel.**
-   - Retrieval embeds the question (with the query instruction the embedding model expects) and takes the top-5 chunks from the document's own Chroma collection, keeping page numbers.
+   - Retrieval ranks the document's chunks two ways, by embedding similarity in the document's own Chroma collection (with the query instruction the embedding model expects) and by BM25 keywords, fuses the two rankings (reciprocal rank fusion) and keeps the top 8 with their page numbers. PDFs are ingested table-aware: table cells are separated and table chunks carry their caption and column names ([lib/pdf-tables.js](server/lib/pdf-tables.js)).
    - Search calls the `search_web` MCP tool, which returns normalized results: `{title, url, snippet, position, date}`.
 2. **The context is built** ([pipeline/context.js](server/pipeline/context.js)):
    - Sources are numbered `[D#]` and `[W#]` and deduplicated: document chunks by content hash, web results by normalized URL.
@@ -210,7 +210,7 @@ All settings are environment variables in `server/.env`. [server/.env.example](s
 |---|---|
 | Model | `LLM_RUNTIME` (`openai`, `ollama`, `sglang`, `vllm`), `LLM_BASE_URL`, `LLM_MODEL`, `LLM_CONTEXT_TOKENS`, `LLM_MAX_OUTPUT_TOKENS`, `LLM_DISABLE_THINKING`, `LLM_TEMPERATURE`, `LLM_SEED`, `LLM_TIMEOUT_MS`, `LLM_MAX_RETRIES`, `LLM_API_KEY` |
 | Embeddings | `EMBEDDING_MODEL`, `EMBEDDING_BASE_URL` (defaults to `LLM_BASE_URL`), `EMBEDDING_QUERY_INSTRUCTION`, `EMBEDDING_BATCH_SIZE`, `EMBEDDING_TIMEOUT_MS` |
-| Retrieval | `RETRIEVAL_TOP_K` (default 5) |
+| Retrieval | `RETRIEVAL_METHOD` (`rrf` default, or `vector`), `RETRIEVAL_TOP_K` (default 8 for `rrf`, 5 for `vector`), `PDF_TABLE_AWARE` (default `true`; changing it needs re-ingestion) |
 | Web search | `SEARCH_PROVIDER` (`querit`, `serpapi`, `fake`), `SEARCH_TRANSPORT` (`mcp`, `direct`), `SEARCH_NUM_RESULTS`, `SEARCH_SNIPPET_CHARS` (1500 for Querit, 500 suits SerpAPI), `SEARCH_TIMEOUT_MS`, `SEARCH_ATTEMPT_TIMEOUT_MS`, `SEARCH_RETRIES`, `QUERIT_API_KEY`, `SERPAPI_KEY` |
 | Services | `DATABASE_URL`, `CHROMA_URL`, `REDIS_URL`, `PORT`, `SERVER_REQUEST_TIMEOUT_MS` |
 
@@ -324,7 +324,8 @@ SEARCH_PROVIDER=fake FAKE_SEARCH_MODE=transient PORT=5002 node server.js
 |---|---|
 | End to end, Qwen3-8B Q4_K_M on a Mac | **16/35** grounded-correct |
 | Same model with the gold evidence guaranteed in context | 26/35 (first grading, before the rubric was clarified) |
-| Retrieval: gold evidence chunk in the top 5 | 17/30 document questions; 23/30 with BM25 added (not shipped: it caused a fabricated answer) |
+| Retrieval: gold evidence chunk in context | 17/30 document questions with vector top-5; **25/30** with table-aware chunks + RRF top-8 |
+| Table-aware chunks + RRF top-8 end to end (SGLang, same web results) | **23/35** vs 21/35 grounded-correct for vector top-5; production default since 2026-12-12 |
 | SGLang, Qwen3-8B-FP8 on an RTX 4070 Ti SUPER | 15/35, with the same outcome as the Mac on 34/35 questions |
 | SGLang load test | TTFT p50 139 ms alone; 3.24 requests/s at 8 concurrent; 4.02 at 16 with `max_tokens` 256 |
 | Search API, same prompts otherwise (SGLang) | SerpAPI 17/35, Querit 18/35 at the same settings (no measurable difference); **Querit 21/35 with a 1,500-char snippet cap** (+3, no losses). Querit costs $4 per 1,000 searches vs SerpAPI's $10–25 on monthly plans |
@@ -345,7 +346,8 @@ server/
   mcp-server.js         search_web MCP tool (stdio)
   lib/                  llm.js (model factory), guards.js (truncation/thinking),
                         errors.js, vectors.js, reconcile.js, queue.js,
-                        runtime-info.js, usage.js
+                        runtime-info.js, usage.js, bm25.js (keyword ranking, RRF),
+                        pdf-tables.js (table-aware PDF text)
   ingest.js             PDF -> chunks -> embeddings -> Chroma (idempotent)
   db/                   Postgres document records
   models/               Ollama Modelfile (context window)
@@ -355,7 +357,7 @@ server/
                         make-replay-sheet.js, score-replay.js       blind grading, three layers
                         make-regrade-sheet.js, save-regrade.js,     side-by-side re-grades and
                           compare-replays.js                        before/after decisions
-                        retrieval-sweep.js, bm25.js, retrievers.js  retrieval experiments
+                        retrieval-sweep.js, retrievers.js           retrieval experiments
                         bench-runtime.js                            model-server load test
                         validate-dataset.js, labels/ (human labels),
                         frozen/ (captured prompts, git-ignored)
@@ -370,7 +372,7 @@ docker-compose.yml      postgres, redis, chroma, server, prometheus, grafana
 
 - **Search query quality.** The raw question is sent as the search query, with no rewriting. "What score and percentile did GPT-4 get on the Uniform Bar Exam?" returned ExamSoft, ExamFX and an IMDb page in two SerpAPI captures; SerpAPI's metadata confirms Google received the full question. Web evidence for the 10 web and mixed questions was present for 4–5 of 10 with SerpAPI and 6 of 10 with Querit. Query rewriting would cost an extra LLM call and hasn't been measured yet.
 - **Querit's result dates.** `page_age` is passed through as each result's date. Many values are `T16:00:00Z` (midnight UTC+8), so a UTC calendar date can be a day early, and some are last-modified times. One graded answer took a wrong date from this.
-- **Document retrieval ranks the right chunk too low.** The gold evidence chunk was in the top 5 for 17 of 30 questions that need the report, although every one is stored. Adding BM25 results raises that to 23/30, but brought in a table chunk that led to a fabricated answer, so it isn't shipped (see [the retrieval round](docs/evaluation.md#retrieval-round-2026-10-22)). Chunk size and table handling haven't been tuned yet.
+- **Document retrieval still misses some evidence.** With table-aware chunks and RRF top-8 the gold evidence chunk is in context for 25 of 30 questions that need the report (17/30 with the earlier vector top-5). Tables can still be misread: in one graded answer the model took a number from the wrong column (see [docs/evaluation.md](docs/evaluation.md#table-aware-ingestion-2026-11-03-end-to-end-2026-12-12)). The table detection (an 11 pt cell gap, `Table N.` captions) was tuned on the demo PDF only. Chunk size hasn't been tuned.
 - **Conflicting sources.** The model sometimes prefers an unofficial or wrong-entity web figure over the document, or picks the wrong one of two dates (see [docs/evaluation.md](docs/evaluation.md)).
 - **Citation validity is not faithfulness.** The checker confirms that labels exist, not that the cited source supports the sentence.
 - **The eval is small:** 35 questions, one run, graded by one person. The LLM judge in `scripts/eval.js` hasn't been calibrated and is too lenient to use for quality numbers.

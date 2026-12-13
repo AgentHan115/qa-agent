@@ -14,12 +14,12 @@ Facts are verified from the repo (code, commit messages, `server/results/`, READ
    - Last results commit when this was updated: `b63dd09` (table-aware + RRF replays, 2026-12-12); the graded score and labels are in the commit after it.
 3. **Run the checks.** `npm test --prefix server` should give 91 pass (94 tests, 3 skipped; checked 2026-12-12). One integration test needs Chroma and the demo PDF, otherwise it's skipped. `CI=true npm test --prefix frontend` should give 4 pass.
 4. **Check the dataset:** `npm run eval:validate --prefix server` should print "All gold pages verified". It needs `sh server/scripts/fetch-demo-doc.sh` first.
-5. **Current state: Step 4, the retrieval round, the first SGLang round and the search API comparison are measured. Table-aware ingestion + RRF top-8 is measured end to end and meets the pre-set rule (23 vs 21 of 35), but is not switched on in production yet.**
+5. **Current state: Step 4, the retrieval round, the first SGLang round and the search API comparison are measured. Table-aware ingestion + RRF top-8 is measured end to end and meets the pre-set rule (23 vs 21 of 35), and is the production default since 2026-12-12.**
    - Human-graded baseline: end-to-end **16/35** grounded-correct under the clarified rubric (20/35 in the first grading), **26/35** with gold evidence. Details in [§8](#8-benchmark-results-and-how-to-read-them).
    - Retrieval round: vector top-5 + BM25 top-3 met the decision rule (16 → 19) but **isn't shipped** because of a fabrication on T04.
    - SGLang on the RTX 4070 Ti SUPER: quality matches the Mac on 34/35 questions; throughput saturates at about 8 concurrent requests.
    - Search APIs: SerpAPI 17/35 vs Querit 18/35 at equal settings (no measurable difference); Querit with a 1,500-char snippet cap 21/35 (+3, no losses), so the documented default is now Querit @1500.
-   - Table-aware ingestion (2026-11-03, `PDF_TABLE_AWARE`, off by default): layer 2 with RRF top-8 goes from 20 to **25** of 30 with no losses, and T04's evidence ranks first. End to end (2026-12-12, blind-graded): 23/35 vs 21/35 grounded-correct, gained T03, T04, U04, lost T07, net +2, which meets the rule. Production is still unchanged. Details in [§8](#table-aware-ingestion-2026-11-03-layer-2-only).
+   - Table-aware ingestion (2026-11-03, `PDF_TABLE_AWARE`, off by default): layer 2 with RRF top-8 goes from 20 to **25** of 30 with no losses, and T04's evidence ranks first. End to end (2026-12-12, blind-graded): 23/35 vs 21/35 grounded-correct, gained T03, T04, U04, lost T07, net +2, which meets the rule. Adopted as the production default (`RETRIEVAL_METHOD=rrf`, top-8, `PDF_TABLE_AWARE` on). Details in [§8](#table-aware-ingestion-2026-11-03-layer-2-only).
    - Next steps: [§11](#11-step-4-status-and-next-steps). SGLang: [§13](#13-sglang-experiment).
 6. **Local services:** `docker compose up -d postgres redis chroma`. Ollama runs on the host. Model setup: [§4](#4-runtime--model-setup).
    - [conversation-only] The previous session ran the API through a Claude preview config named `agentai-api` in `~/.claude/launch.json`, with cwd `server/`. Run it from `server/`, because `dotenv` reads `./.env`.
@@ -298,7 +298,7 @@ Full table and links in [evaluation.md](evaluation.md#retrieval-round-2026-10-22
 Full tables in [evaluation.md](evaluation.md#table-aware-ingestion-2026-11-03-end-to-end-2026-12-12).
 - **Cause of T04:** `PDFLoader` glues same-line items, so table cells run together, and a chunk cut from a table loses its caption and column names.
 - **Fix:**
-  - Code: [server/lib/pdf-tables.js](../server/lib/pdf-tables.js) (`4827547`), behind `PDF_TABLE_AWARE=true`, off by default.
+  - Code: [server/lib/pdf-tables.js](../server/lib/pdf-tables.js) (`4827547`); on by default since 2026-12-12 (`PDF_TABLE_AWARE=false` turns it off).
   - Items more than 11 pt apart are joined with ` | `, and table chunks get the page's caption and first row as a header.
   - Changing it changes chunk text and IDs, so a document must be re-ingested.
 - **Collections:** baseline `4f6d1f1d` (682 chunks); table-aware `2f0a88f4` (686 chunks, ingested at `4827547`).
@@ -314,6 +314,11 @@ Full tables in [evaluation.md](evaluation.md#table-aware-ingestion-2026-11-03-en
   - Gained T03, T04, U04; lost T07 (gave the full-HumanEval 67.0% as the non-contaminated score); net +2 → **meets the rule**. T04 uses the AP Calculus BC figures.
   - Cost: median input 2,845 → 3,356 tokens, generation 1,495 → 1,624 ms.
   - Graded as 1/0 (mapped to correct/incorrect, yes/no), so partial and abstained weren't used.
+- **Production switch (2026-12-12):** `pipeline/retrieve.js` now holds the RRF retriever (moved from `eval/retrievers.js`, which re-exports it) and BM25 moved to `lib/bm25.js`.
+  - `RETRIEVAL_METHOD` = `rrf` (default) or `vector`; `RETRIEVAL_TOP_K` defaults to 8 for rrf, 5 for vector. `/runtime` reports the method.
+  - Verified: production `retrieveDocuments` returned the same chunks as the `table-rrf8` capture on 35/35, and `RETRIEVAL_METHOD=vector` matched the baseline capture on 35/35.
+  - `capture-contexts.js` still defaults to `--retriever=vector` with `--vector-k=5`, so earlier captures stay repeatable.
+  - Existing documents keep their old chunks until re-ingested (`POST /documents/:id/reingest`).
 - **Claim limits:**
   - Net +2 is exactly the threshold, on 35 questions and one grader.
   - It changes chunk text and the retriever (and 5 → 8 chunks) at once.
@@ -428,7 +433,7 @@ Each of these changes retrieval or answer behaviour, so it should be measured in
 
 **Update 2026-10-24:** steps 1, 2 (document part only) and 4 below are done; see §8 and §13. Open, in suggested order:
 1. **SGLang follow-ups:** (`max_tokens` 256 done 2026-10-25: see §8) measure what `--enable-deterministic-inference` costs; prompt-layout experiments for the radix cache.
-2. **Retrieval precision fix:** table-aware chunks + RRF top-8 met the pre-set rule end to end on 2026-12-12 (23 vs 21 of 35, §8). **Next action:** the user decides whether to make `PDF_TABLE_AWARE=true` + RRF top-8 the production default (needs re-ingestion). Optional follow-ups: fix the automated evidence check for table-aware chunks (it marks T04/U04 `missing`); improve column headers (T07 read the wrong column); an ablation to separate chunking from the retriever.
+2. **Retrieval precision fix:** table-aware chunks + RRF top-8 met the pre-set rule end to end on 2026-12-12 (23 vs 21 of 35, §8). Adopted as the production default on 2026-12-12; documents ingested earlier need re-ingestion to get table-aware chunks. Optional follow-ups: fix the automated evidence check for table-aware chunks (it marks T04/U04 `missing`); improve column headers (T07 read the wrong column); an ablation to separate chunking from the retriever.
 
    A reranker stays deferred.
 3. ~~Search API comparison~~ done 2026-10-26 (§8). Possible follow-up: a third provider (Tavily, Brave or Exa), and timezone-aware handling of Querit's `page_age`.

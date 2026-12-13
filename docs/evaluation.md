@@ -231,7 +231,7 @@ Limits: n = 35 (10 need the web), one capture day, one grader, one run per arm. 
 - **Cost:** +18% median input tokens and +9% median generation time, from 8 chunks instead of 5.
 - **The automated evidence check** marks T04 and U04 `missing` in `table-rrf8`, though the answers cite the right table. Its quote matching should be checked against the table-aware chunk text.
 
-**What it shows and doesn't:** net +2 is exactly the threshold, on 35 questions graded by one person. It changes chunk text and the retriever (8 chunks instead of 5) at once, so it can't say which one helped. **Production is unchanged** until the switch is made deliberately: `PDF_TABLE_AWARE` is off and retrieval is vector top-5.
+**What it shows and doesn't:** net +2 is exactly the threshold, on 35 questions graded by one person. It changes chunk text and the retriever (8 chunks instead of 5) at once, so it can't say which one helped. **Adopted as the production default on 2026-12-12:** `PDF_TABLE_AWARE` defaults to on and `RETRIEVAL_METHOD` to `rrf` with top-8; `RETRIEVAL_METHOD=vector` and `PDF_TABLE_AWARE=false` restore the old setup. Production RRF is the same function the capture used, and it reproduced the `table-rrf8` capture's document chunks on 35/35 questions (vector mode reproduced the baseline capture on 35/35). Documents ingested before the switch keep their old chunks until they are re-ingested.
 
 **Limits:** the 11 pt gap and the caption pattern were chosen by looking at this PDF and may not carry over to others. Blinding hides the arm but not the sources: table chunks start with a `[Table N. ...]` header.
 

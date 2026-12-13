@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Document } from "@langchain/core/documents";
-import { tableHeaders, withTableHeaders } from "../lib/pdf-tables.js";
+import { tableAwareFromEnv, tableHeaders, withTableHeaders } from "../lib/pdf-tables.js";
 
 const page = (n, text) => new Document({ pageContent: text, metadata: { loc: { pageNumber: n } } });
 const chunk = (n, text) => new Document({ pageContent: text, metadata: { loc: { pageNumber: n }, source: "x.pdf" } });
@@ -33,4 +33,19 @@ test("withTableHeaders: only chunks with cells on a captioned page get the heade
   assert.deepEqual(cells.metadata, { loc: { pageNumber: 5 }, source: "x.pdf" });
   assert.equal(prose.pageContent, "Plain prose on the table page.");
   assert.equal(otherPage.pageContent, "a | b");
+});
+
+test("tableAwareFromEnv: on by default; only PDF_TABLE_AWARE=false turns it off", () => {
+  const saved = process.env.PDF_TABLE_AWARE;
+  try {
+    delete process.env.PDF_TABLE_AWARE;
+    assert.equal(tableAwareFromEnv(), true);
+    process.env.PDF_TABLE_AWARE = "true";
+    assert.equal(tableAwareFromEnv(), true);
+    process.env.PDF_TABLE_AWARE = "false";
+    assert.equal(tableAwareFromEnv(), false);
+  } finally {
+    if (saved === undefined) delete process.env.PDF_TABLE_AWARE;
+    else process.env.PDF_TABLE_AWARE = saved;
+  }
 });

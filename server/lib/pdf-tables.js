@@ -1,4 +1,5 @@
-// Table-aware PDF text, behind PDF_TABLE_AWARE=true.
+// Table-aware PDF text: on by default since 2026-12-12; PDF_TABLE_AWARE=false
+// restores LangChain's PDFLoader. Changing it requires re-ingesting documents.
 //
 // LangChain's PDFLoader joins text items on the same line with "", which glues
 // table cells together: "AP Calculus BC4 (43rd - 59th)4 (43rd - 59th)1 (0th - 7th)".
@@ -21,7 +22,7 @@ export const CELL_SEPARATOR = " | ";
 const CAPTION = /^Table \d+[.:]/;
 const CAPTION_CHARS = 120;
 
-export const tableAwareFromEnv = () => process.env.PDF_TABLE_AWARE === "true";
+export const tableAwareFromEnv = () => process.env.PDF_TABLE_AWARE !== "false";
 
 // Same as PDFLoader.parse (one Document per page, same metadata), except for
 // the cell separator.

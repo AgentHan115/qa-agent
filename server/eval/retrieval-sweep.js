@@ -8,7 +8,7 @@
 //               query instruction, nearest chunks in Chroma. One Chroma query
 //               per k, so approximate-search differences between k values are
 //               measured rather than assumed away.
-//   bm25        keyword retrieval (eval/bm25.js) over the same chunks.
+//   bm25        keyword retrieval (lib/bm25.js) over the same chunks.
 //   rrf         reciprocal rank fusion of the vector and BM25 top-50.
 //   interleave  alternating vector and BM25 results, duplicates skipped.
 //
@@ -28,7 +28,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "fs";
 import { Chroma } from "@langchain/community/vectorstores/chroma";
 import { ChromaClient } from "chromadb";
 import { createEmbeddings, embeddingConfig, formatQuery } from "../lib/llm.js";
-import { createBm25, DATASET_TUNED_STOPWORDS, GENERIC_STOPWORDS, interleave, reciprocalRankFusion } from "./bm25.js";
+import { createBm25, DATASET_TUNED_STOPWORDS, GENERIC_STOPWORDS, interleave, reciprocalRankFusion } from "../lib/bm25.js";
 
 const argValue = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=").slice(1).join("=");
 const documentId = argValue("documentId");

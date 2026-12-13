@@ -1,6 +1,6 @@
-// Keyword retrieval (Okapi BM25) and rank fusion, for retrieval experiments in
-// eval/retrieval-sweep.js. In-memory over a document's chunks; not used by the
-// pipeline.
+// Keyword retrieval (Okapi BM25) and rank fusion. In-memory over a document's
+// chunks. Production retrieval (pipeline/retrieve.js, RRF) and the retrieval
+// experiments (eval/retrieval-sweep.js) both use it.
 
 // Lowercase alphanumeric runs, keeping decimals together ("86.4"), so exact
 // values and names like "HumanEval" or "Codeforces" match. Table text that

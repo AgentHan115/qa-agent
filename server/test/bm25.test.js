@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createBm25, DATASET_TUNED_STOPWORDS, interleave, reciprocalRankFusion, tokenize } from "../eval/bm25.js";
+import { createBm25, DATASET_TUNED_STOPWORDS, interleave, reciprocalRankFusion, tokenize } from "../lib/bm25.js";
 
 test("tokenize keeps decimals and names, splits glued table values, drops stopwords", () => {
   assert.deepEqual(tokenize("MMLU [49]86.4%70.0%"), ["mmlu", "49", "86.4", "70.0"]);
