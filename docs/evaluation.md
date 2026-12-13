@@ -191,7 +191,7 @@ What this shows:
 
 Limits: n = 35 (10 need the web), one capture day, one grader, one run per arm. Blinding hides the arm labels but not the sources, whose style can hint at the arm.
 
-## Table-aware ingestion (2026-11-03): layer 2 measured, end to end pending
+## Table-aware ingestion (2026-11-03, end to end 2026-12-12)
 
 **Why:** T04 blocked the 2026-10-22 candidate. The cause turned out to be PDF extraction. `PDFLoader` glues text items on the same line together, so a table row reads `AP Calculus BC4 (43rd - 59th)4 ...`. A chunk cut from a table also loses its caption and column names, so the model can't tell which model or column a number belongs to.
 
@@ -213,12 +213,25 @@ Limits: n = 35 (10 need the web), one capture day, one grader, one run per arm. 
 - **RRF top-8:** gains P10, T03, T04, T05 and M04, with **no losses**. T04's evidence goes from not retrieved to rank 1.
 - **The baseline reproduces** vector k5 17 / k8 20 from 2026-10-22. BM25 and interleave are 1 lower than on 2026-10-22, because this sweep uses BM25's generic stopword list (the default since `3de3692`). The 2026-10-22 sweep also dropped "according" and "report", a list tuned to this dataset's phrasing.
 
-**End to end: planned, not run.** The plan and decision rules were committed before any answer existed ([plan](../server/results/table-rrf-2026-11-03.plan.md), `8e80679`):
-- **Arms:** `baseline` (vector top-5, the `querit@1500` capture) vs `table-rrf8` (table-aware chunks, RRF top-8, captured with `--retriever=rrf --web-from` the baseline capture so the web results are byte-identical).
-- **Replay and grading:** both arms on SGLang in the same server session, then one blind, shuffled 70-row sheet.
+**End to end (2026-12-12): meets the pre-set rule.** The plan and decision rules were committed before any answer existed ([plan](../server/results/table-rrf-2026-11-03.plan.md), `8e80679`):
+- **Arms:** `baseline` (vector top-5, the `querit@1500` capture) vs `table-rrf8` (table-aware chunks, RRF top-8, captured with `--web-from` the baseline capture so the web results are byte-identical).
+- **Replay:** both arms on SGLang (RTX 4070 Ti SUPER, Qwen3-8B-FP8) in one server session, at `209ddd1` with a clean tree; 35/35 answers each, 0 errors, every prompt SHA-1 verified ([baseline](../server/results/replay-2026-12-12-baseline.json), [table-rrf8](../server/results/replay-2026-12-12-table-rrf8.json), `b63dd09`).
+- **Grading:** one blind, shuffled 70-row sheet, graded by the user before the key was opened. The sheet was graded as 1/0; for scoring, 1 → correct / grounded yes and 0 → incorrect / no. Grounded-correct is unaffected, but partial and abstained were not used in this round.
 - **Adopt `table-rrf8` only if** net ≥ +2 grounded-correct, ≤ 1 regression, and T04 isn't answered with figures that aren't AP Calculus BC results.
 
-**Until that run, production is unchanged:** `PDF_TABLE_AWARE` is off and retrieval is vector top-5. The 17 → 25 figure is about retrieval (layer 2) only, and it changes two things at once (chunk text and retriever, with 8 chunks instead of 5).
+| Arm | Grounded-correct | Web + mixed (of 10) | Correct | Ungrounded | Median input tokens | Median generation |
+|---|---|---|---|---|---|---|
+| `baseline` | 21/35 | 5/10 | 24 | 10 | 2,845 | 1,495 ms |
+| `table-rrf8` | **23/35** | 5/10 | 25 | 8 | 3,356 | 1,624 ms |
+
+- **Gained T03, T04, U04; lost T07; net +2 → meets the rule** ([score](../server/results/arms-score-table-rrf-2026-12-12.json), [labels](../server/eval/labels/arms-table-rrf-2026-12-12.labels.json)).
+- **T04 passes its condition:** it gives GPT-4 4 (43rd–59th) vs GPT-3.5 1 (0th–7th), the AP Calculus BC row, cited to Table 1. The baseline had the right scores but from a web source that mislabels GPT-3.5, so it was ungrounded.
+- **T07 regression:** the answer has the 25% contamination right but gives 67.0% (the full-HumanEval score) as the non-contaminated score (65.58%). The model read the wrong column of Table 11. This is the failure that table chunks are meant to prevent, so column headers are still worth improving.
+- **The baseline reproduces** the 2026-10-26 grading of the same capture (21/35, 5/10), which supports grading consistency across rounds.
+- **Cost:** +18% median input tokens and +9% median generation time, from 8 chunks instead of 5.
+- **The automated evidence check** marks T04 and U04 `missing` in `table-rrf8`, though the answers cite the right table. Its quote matching should be checked against the table-aware chunk text.
+
+**What it shows and doesn't:** net +2 is exactly the threshold, on 35 questions graded by one person. It changes chunk text and the retriever (8 chunks instead of 5) at once, so it can't say which one helped. **Production is unchanged** until the switch is made deliberately: `PDF_TABLE_AWARE` is off and retrieval is vector top-5.
 
 **Limits:** the 11 pt gap and the caption pattern were chosen by looking at this PDF and may not carry over to others. Blinding hides the arm but not the sources: table chunks start with a `[Table N. ...]` header.
 

@@ -1,6 +1,6 @@
 # Project Handoff — QA Agent (Hybrid Document + Web Q&A)
 
-Written 2026-10-19 and updated 2026-10-22 (Step 4 results), 2026-10-24 (retrieval round, SGLang), 2026-10-26 (search API comparison) and 2026-12-12 (table-aware ingestion, measured on 2026-11-03) so a fresh Claude session can continue the work from the repository alone.
+Written 2026-10-19 and updated 2026-10-22 (Step 4 results), 2026-10-24 (retrieval round, SGLang), 2026-10-26 (search API comparison) and 2026-12-12 (table-aware ingestion: layer 2 measured 2026-11-03, end to end graded 2026-12-12) so a fresh Claude session can continue the work from the repository alone.
 
 Facts are verified from the repo (code, commit messages, `server/results/`, README) unless marked **[conversation-only]**. Those come from earlier chat sessions, aren't recorded in the repo, and should be re-verified before you rely on them.
 
@@ -11,15 +11,15 @@ Facts are verified from the repo (code, commit messages, `server/results/`, READ
 1. **Read** this file, then [README.md](../README.md) (the integration guide) and [evaluation.md](evaluation.md) (method and results).
 2. **Check git state.** `main` holds the current work (fast-forwarded from `qa-agent-hardening` on 2026-10-25). The project as it was before this work is tag `original` (`e1a9a25`).
    - Tags: `original`, `baseline-dual`, `step1-hybrid`, `step2-reliability`.
-   - Last results commit when this was updated: `8e80679` (table-aware + RRF plan; pushed 2026-12-12). The last graded results are still `56843b7`.
+   - Last results commit when this was updated: `b63dd09` (table-aware + RRF replays, 2026-12-12); the graded score and labels are in the commit after it.
 3. **Run the checks.** `npm test --prefix server` should give 91 pass (94 tests, 3 skipped; checked 2026-12-12). One integration test needs Chroma and the demo PDF, otherwise it's skipped. `CI=true npm test --prefix frontend` should give 4 pass.
 4. **Check the dataset:** `npm run eval:validate --prefix server` should print "All gold pages verified". It needs `sh server/scripts/fetch-demo-doc.sh` first.
-5. **Current state: Step 4, the retrieval round, the first SGLang round and the search API comparison are measured. Table-aware ingestion is measured at layer 2 only; its end-to-end run is planned but not run.**
+5. **Current state: Step 4, the retrieval round, the first SGLang round and the search API comparison are measured. Table-aware ingestion + RRF top-8 is measured end to end and meets the pre-set rule (23 vs 21 of 35), but is not switched on in production yet.**
    - Human-graded baseline: end-to-end **16/35** grounded-correct under the clarified rubric (20/35 in the first grading), **26/35** with gold evidence. Details in [§8](#8-benchmark-results-and-how-to-read-them).
    - Retrieval round: vector top-5 + BM25 top-3 met the decision rule (16 → 19) but **isn't shipped** because of a fabrication on T04.
    - SGLang on the RTX 4070 Ti SUPER: quality matches the Mac on 34/35 questions; throughput saturates at about 8 concurrent requests.
    - Search APIs: SerpAPI 17/35 vs Querit 18/35 at equal settings (no measurable difference); Querit with a 1,500-char snippet cap 21/35 (+3, no losses), so the documented default is now Querit @1500.
-   - Table-aware ingestion (2026-11-03, `PDF_TABLE_AWARE`, off by default): layer 2 with RRF top-8 goes from 20 to **25** of 30 with no losses, and T04's evidence ranks first. The end-to-end run (plan `server/results/table-rrf-2026-11-03.plan.md`) needs the GPU host. Until it passes, production is unchanged. Details in [§8](#table-aware-ingestion-2026-11-03-layer-2-only).
+   - Table-aware ingestion (2026-11-03, `PDF_TABLE_AWARE`, off by default): layer 2 with RRF top-8 goes from 20 to **25** of 30 with no losses, and T04's evidence ranks first. End to end (2026-12-12, blind-graded): 23/35 vs 21/35 grounded-correct, gained T03, T04, U04, lost T07, net +2, which meets the rule. Production is still unchanged. Details in [§8](#table-aware-ingestion-2026-11-03-layer-2-only).
    - Next steps: [§11](#11-step-4-status-and-next-steps). SGLang: [§13](#13-sglang-experiment).
 6. **Local services:** `docker compose up -d postgres redis chroma`. Ollama runs on the host. Model setup: [§4](#4-runtime--model-setup).
    - [conversation-only] The previous session ran the API through a Claude preview config named `agentai-api` in `~/.claude/launch.json`, with cwd `server/`. Run it from `server/`, because `dotenv` reads `./.env`.
@@ -295,7 +295,7 @@ Full table and links in [evaluation.md](evaluation.md#retrieval-round-2026-10-22
 
 ### Table-aware ingestion (2026-11-03): layer 2 only
 
-Full table in [evaluation.md](evaluation.md#table-aware-ingestion-2026-11-03-layer-2-measured-end-to-end-pending).
+Full tables in [evaluation.md](evaluation.md#table-aware-ingestion-2026-11-03-end-to-end-2026-12-12).
 - **Cause of T04:** `PDFLoader` glues same-line items, so table cells run together, and a chunk cut from a table loses its caption and column names.
 - **Fix:**
   - Code: [server/lib/pdf-tables.js](../server/lib/pdf-tables.js) (`4827547`), behind `PDF_TABLE_AWARE=true`, off by default.
@@ -309,11 +309,13 @@ Full table in [evaluation.md](evaluation.md#table-aware-ingestion-2026-11-03-lay
 - **Tooling** (`8e80679`):
   - `eval/retrievers.js` has `createRrfRetriever` (vector + BM25 top-50, c = 60).
   - `capture-contexts.js` takes `--retriever=rrf`, `--rrf-k` and `--web-from-document`, so the web part can be reused byte for byte from another capture.
-- **Not run yet:** the end-to-end comparison in [table-rrf-2026-11-03.plan.md](../server/results/table-rrf-2026-11-03.plan.md).
-  - Arms: `baseline` vs `table-rrf8`, both replayed on SGLang in one session, graded blind in one 70-row sheet.
-  - Adopt only if net ≥ +2, ≤ 1 regression, and T04 isn't answered with non-AP-Calculus figures.
+- **End to end (2026-12-12):** plan [table-rrf-2026-11-03.plan.md](../server/results/table-rrf-2026-11-03.plan.md); both arms replayed on SGLang at `209ddd1` (`b63dd09`), one blind 70-row sheet graded by the user.
+  - `baseline` 21/35 grounded-correct, `table-rrf8` **23/35**; web + mixed 5/10 in both.
+  - Gained T03, T04, U04; lost T07 (gave the full-HumanEval 67.0% as the non-contaminated score); net +2 → **meets the rule**. T04 uses the AP Calculus BC figures.
+  - Cost: median input 2,845 → 3,356 tokens, generation 1,495 → 1,624 ms.
+  - Graded as 1/0 (mapped to correct/incorrect, yes/no), so partial and abstained weren't used.
 - **Claim limits:**
-  - 17 → 25 / 20 → 25 is retrieval only, not answer quality.
+  - Net +2 is exactly the threshold, on 35 questions and one grader.
   - It changes chunk text and the retriever (and 5 → 8 chunks) at once.
   - The 11 pt threshold was chosen on this PDF.
 
@@ -426,13 +428,9 @@ Each of these changes retrieval or answer behaviour, so it should be measured in
 
 **Update 2026-10-24:** steps 1, 2 (document part only) and 4 below are done; see §8 and §13. Open, in suggested order:
 1. **SGLang follow-ups:** (`max_tokens` 256 done 2026-10-25: see §8) measure what `--enable-deterministic-inference` costs; prompt-layout experiments for the radix cache.
-2. **Retrieval precision fix:** table-aware chunks are built and measured at layer 2 (2026-11-03, §8). **Next action:** run the end-to-end plan in `server/results/table-rrf-2026-11-03.plan.md` on the GPU host:
-   - capture `table-rrf8`;
-   - replay both arms;
-   - grade the blind 70-row sheet;
-   - apply the decision rule.
+2. **Retrieval precision fix:** table-aware chunks + RRF top-8 met the pre-set rule end to end on 2026-12-12 (23 vs 21 of 35, §8). **Next action:** the user decides whether to make `PDF_TABLE_AWARE=true` + RRF top-8 the production default (needs re-ingestion). Optional follow-ups: fix the automated evidence check for table-aware chunks (it marks T04/U04 `missing`); improve column headers (T07 read the wrong column); an ablation to separate chunking from the retriever.
 
-   A reranker stays deferred unless this fails.
+   A reranker stays deferred.
 3. ~~Search API comparison~~ done 2026-10-26 (§8). Possible follow-up: a third provider (Tavily, Brave or Exa), and timezone-aware handling of Querit's `page_age`.
 4. **Generator fix / GPT-4o** (old step 3 below), unchanged.
 

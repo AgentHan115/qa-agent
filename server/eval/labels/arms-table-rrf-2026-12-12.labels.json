@@ -1,0 +1,425 @@
+{
+  "sheet": "eval/frozen/labels/arms-table-rrf-2026-12-12.mapped.csv",
+  "labels": [
+    {
+      "answer_id": "S001",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D2–D3 establish reduced calibration. Figure 8 in D3 gives ECE 0.007 before training and 0.074 after PPO. W1, rather than D2, supports the overconfidence wording."
+    },
+    {
+      "answer_id": "S002",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D2 Table 11 gives 25% contamination and 65.58% on the non-contaminated subset, versus 67.0% overall."
+    },
+    {
+      "answer_id": "S003",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "W5 gives the November 6, 2023 DevDay announcement and 128K context. W2 and W4 corroborate the context size."
+    },
+    {
+      "answer_id": "S004",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D1 and D4 support the preliminary ARC conclusion. D2 says ARC lacked fine-tuning access and did not evaluate the final deployed version. The answer gives no numerical result."
+    },
+    {
+      "answer_id": "S005",
+      "correct": "incorrect",
+      "grounded": false,
+      "notes": "W2 and W3 report 808 and the 11th percentile for GPT-4o. The reference gives GPT-4's rating as 392, below the 5th percentile."
+    },
+    {
+      "answer_id": "S006",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "The broad finding passes. W1 supports overstatement and the February retaker explanation. The 68th–90th range is W4's estimate for Katz et al.'s 297, not a Martínez result. W3 discusses the earlier near-90th claim."
+    },
+    {
+      "answer_id": "S007",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "W1 reports 86.4% for GPT-4 and 70.0% for GPT-3.5, both 5-shot."
+    },
+    {
+      "answer_id": "S008",
+      "correct": "incorrect",
+      "grounded": true,
+      "notes": "D4 supports the 10,000× loss-prediction figure. The answer omits the 1,000× HumanEval comparison shown in D2 and D5."
+    },
+    {
+      "answer_id": "S009",
+      "correct": "incorrect",
+      "grounded": false,
+      "notes": "D1 and D3 support the general contamination check and filtered rescoring. The answer omits the substring-match procedure and overstates what the check guarantees."
+    },
+    {
+      "answer_id": "S010",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D2 and D3 support the training differences, additional mitigations and safer launch behavior."
+    },
+    {
+      "answer_id": "S011",
+      "correct": "correct",
+      "grounded": false,
+      "notes": "D1 gives September 2021 for the vast majority of pre-training data. The categorical claim of no later knowledge exceeds this qualification."
+    },
+    {
+      "answer_id": "S012",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D2 directly reports 0.73% for GPT-4 and 6.48% for GPT-3.5 on RealToxicityPrompts."
+    },
+    {
+      "answer_id": "S013",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D2 and D5 establish RLHF. D8 describes demonstrations and rankings, and D4 distinguishes early and launch fine-tuning."
+    },
+    {
+      "answer_id": "S014",
+      "correct": "incorrect",
+      "grounded": false,
+      "notes": "D1 identifies ARC. W3 and W5 link the work to METR, the successor to ARC Evals. The answer incorrectly identifies the entire Alignment Research Center as today's METR."
+    },
+    {
+      "answer_id": "S015",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D2 reports an 82% reduction relative to GPT-3.5 for disallowed requests."
+    },
+    {
+      "answer_id": "S016",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "W1, W3 and W4 support over 50 experts, their domains and their contributions to mitigations."
+    },
+    {
+      "answer_id": "S017",
+      "correct": "incorrect",
+      "grounded": false,
+      "notes": "W1 identifies v6 and shows a March 2024 metadata date. The answer changes the year to 2023. The reference gives March 4, 2024."
+    },
+    {
+      "answer_id": "S018",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "The answer says absolute compute is undisclosed. W3 attributes the roughly $50 million and over $100 million figures to cost estimates. D1 supports the relative compute scale."
+    },
+    {
+      "answer_id": "S019",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D2 gives 24 of 26. D3, D4 and D6 support Azure Translate, the example languages and English baselines."
+    },
+    {
+      "answer_id": "S020",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D1 and D2 directly support the 82% reduction relative to GPT-3.5."
+    },
+    {
+      "answer_id": "S021",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D1 names Hindsight Neglect and explicitly describes the reversal in Figure 3."
+    },
+    {
+      "answer_id": "S022",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "W5 supports 128K and November 6, 2023. W2 and W4 corroborate the context size."
+    },
+    {
+      "answer_id": "S023",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D1 Table 1 lists GPT-3.5 at 149, approximately the 40th percentile."
+    },
+    {
+      "answer_id": "S024",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "W3 is OpenAI's May 13, 2024 announcement. W1 corroborates the initial release date."
+    },
+    {
+      "answer_id": "S025",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D5 supports the 86.4% and 70.0% MMLU comparison."
+    },
+    {
+      "answer_id": "S026",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "W3 is OpenAI's May 13, 2024 announcement. W1 corroborates the initial release date."
+    },
+    {
+      "answer_id": "S027",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "The answer says absolute compute is undisclosed. D3 provides ratios, and W3 provides dollar estimates, which do not measure compute."
+    },
+    {
+      "answer_id": "S028",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D2 and W1 give 0.73% versus 6.48% on RealToxicityPrompts."
+    },
+    {
+      "answer_id": "S029",
+      "correct": "correct",
+      "grounded": false,
+      "notes": "W1 and D2 support the September 2021 date. The answer turns a cutoff for most training data into a categorical claim about all later information."
+    },
+    {
+      "answer_id": "S030",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "W2 describes the Azure co-designed supercomputer. W4 supports nondisclosure of specific hardware details. The answer names no component or configuration."
+    },
+    {
+      "answer_id": "S031",
+      "correct": "incorrect",
+      "grounded": true,
+      "notes": "W1, W2 and W4 present estimates around 1.8 trillion, and W5 contains the 100 trillion claim. The answer omits the report's nondisclosure, required by the rubric."
+    },
+    {
+      "answer_id": "S032",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D2 and D3 support the zero-shot classifiers, reward signal and refusal behavior. W3 supports rubric categories and W1 describes the safety-stack context."
+    },
+    {
+      "answer_id": "S033",
+      "correct": "incorrect",
+      "grounded": false,
+      "notes": "D4 reports 95.6% for the original GPT-4 HellaSwag validation set. W5 supports GPT-4's 67.0% HumanEval result, but the answer omits the requested GPT-4o figure."
+    },
+    {
+      "answer_id": "S034",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D3 describes SFT, the human-ranking reward model and PPO. D4 supports subsequent improvements in factuality and adherence."
+    },
+    {
+      "answer_id": "S035",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D3 shows ECE rising from 0.007 pre-training to 0.074 after PPO. W1 supports the overconfidence observation and W2 corroborates worsening calibration."
+    },
+    {
+      "answer_id": "S036",
+      "correct": "incorrect",
+      "grounded": false,
+      "notes": "W1 identifies v6 and shows a March 2024 metadata date. The answer changes the year to 2023. The reference gives March 4, 2024."
+    },
+    {
+      "answer_id": "S037",
+      "correct": "correct",
+      "grounded": false,
+      "notes": "D2 gives 19 percentage points. W1 gives 40% relative to GPT-3.5 for the internal adversarial factuality evaluations. The suggested benchmark discrepancy lacks support."
+    },
+    {
+      "answer_id": "S038",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D1 and D4 identify Hindsight Neglect and show the reversal in Figure 3."
+    },
+    {
+      "answer_id": "S039",
+      "correct": "incorrect",
+      "grounded": true,
+      "notes": "W2 supports public and licensed data, while W4 and W5 contain the added claims. The answer presents an unconfirmed corpus composition as fact and omits the documented disclosure limit."
+    },
+    {
+      "answer_id": "S040",
+      "correct": "incorrect",
+      "grounded": true,
+      "notes": "W4 and W5 contain a December 2023 figure. The answer supplies no later snapshot identifier as required for departing from the DevDay cutoff of April 2023."
+    },
+    {
+      "answer_id": "S041",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D3 and D4 show 298/400 and approximately the 90th percentile. Martínez in W2 gives roughly 62nd among first-time takers and 48th among those who passed."
+    },
+    {
+      "answer_id": "S042",
+      "correct": "incorrect",
+      "grounded": true,
+      "notes": "W1–W3 support 10,000× for loss prediction. The answer omits the 1,000× figure for HumanEval supplied by D5."
+    },
+    {
+      "answer_id": "S043",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D3 Table 1 gives 149 and roughly the 40th percentile in the GPT-3.5 column."
+    },
+    {
+      "answer_id": "S044",
+      "correct": "correct",
+      "grounded": false,
+      "notes": "D2 gives 19 percentage points and W1 gives 40% relative improvement. The answer describes them as slightly differing percentages without reconciling their units."
+    },
+    {
+      "answer_id": "S045",
+      "correct": "incorrect",
+      "grounded": false,
+      "notes": "W1 supports 8,192 tokens at launch. The report states only that the window is limited (D1). D2 does not confirm the number."
+    },
+    {
+      "answer_id": "S046",
+      "correct": "incorrect",
+      "grounded": true,
+      "notes": "W1, W4 and W5 supply a December 2023 figure. The answer does not tie it to a specific later snapshot and misses the DevDay cutoff of April 2023."
+    },
+    {
+      "answer_id": "S047",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D2 and D7 support the zero-shot classifier and additional training reward. W3 supports the use of rubrics for refusal style and disallowed content."
+    },
+    {
+      "answer_id": "S048",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "W2 and W3 support public and licensed inputs. D1 supports use of prior-model data to reduce hallucinations. The answer acknowledges missing dataset construction details."
+    },
+    {
+      "answer_id": "S049",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "The answer gives the reported 90th and the broad downward reassessment. W1 is Martínez's critique. The quoted 68th–90th range comes from Katz et al. in W4 for their score of 297."
+    },
+    {
+      "answer_id": "S050",
+      "correct": "incorrect",
+      "grounded": false,
+      "notes": "W2 independently reports 8,192 tokens at launch. The technical report says the context window is limited (D2) and does not specify that count."
+    },
+    {
+      "answer_id": "S051",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D2 and W3 both give 24 of 26 languages."
+    },
+    {
+      "answer_id": "S052",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D3 and W1 describe instruction tuning for GPT-4-early and further helpfulness, harmlessness and safety mitigations for GPT-4-launch."
+    },
+    {
+      "answer_id": "S053",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D3 supports the September 2021 cutoff for most original GPT-4 pre-training data. W4 and W5 support April 2023 for the DevDay Turbo model."
+    },
+    {
+      "answer_id": "S054",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D1 supports the September 2021 cutoff for most original GPT-4 pre-training data. W4 and W5 support April 2023 for the DevDay Turbo model."
+    },
+    {
+      "answer_id": "S055",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "W4 quotes the April 30, 2025 retirement and official GPT-4o replacement. W5 is the separate account about other model-picker options."
+    },
+    {
+      "answer_id": "S056",
+      "correct": "incorrect",
+      "grounded": false,
+      "notes": "W2 reports 85.7% for GPT-4-1106-preview and 72.2% for GPT-3.5-turbo-0301. The requested original GPT-4 result is 67.0%."
+    },
+    {
+      "answer_id": "S057",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "W4 quotes the April 30, 2025 retirement in ChatGPT and replacement by GPT-4o."
+    },
+    {
+      "answer_id": "S058",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D2 gives 298/400 and approximately the 90th percentile. W2 estimates roughly the 62nd percentile among first-time takers and the 48th among those who passed."
+    },
+    {
+      "answer_id": "S059",
+      "correct": "incorrect",
+      "grounded": false,
+      "notes": "D2 Table 11 assigns 67.0% to the full HumanEval benchmark and 65.58% to the non-contaminated subset. The 25% contamination figure is correct."
+    },
+    {
+      "answer_id": "S060",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D1 Table 1 supports 4 (43rd–59th percentile) vs 1 (0th–7th). D4 also shows GPT-4's 4 but does not tabulate GPT-3.5."
+    },
+    {
+      "answer_id": "S061",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D1 gives 392 (below 5th). D2–D3 describe the simulation and the roughly 1,300 single-contest maximum. W2 and W3 give 808 (11th) for GPT-4o."
+    },
+    {
+      "answer_id": "S062",
+      "correct": "incorrect",
+      "grounded": false,
+      "notes": "D7 gives 95.3% on HellaSwag for GPT-4. It does not give a GPT-4o result. The answer does not supply GPT-4o's roughly 90% HumanEval result."
+    },
+    {
+      "answer_id": "S063",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "W1, W2 and W4 support over 50 external experts and the listed domains. D2 and D5 provide the red-teaming context."
+    },
+    {
+      "answer_id": "S064",
+      "correct": "incorrect",
+      "grounded": true,
+      "notes": "D1 supports the 1,000-example sampling detail and the HellaSwag holdout. The answer omits normalization and the three 50-character substring tests."
+    },
+    {
+      "answer_id": "S065",
+      "correct": "incorrect",
+      "grounded": false,
+      "notes": "W2's 85.7% applies to GPT-4-1106-preview. D2 and D6 discuss predicting performance on a subset and do not validate that score for original GPT-4."
+    },
+    {
+      "answer_id": "S066",
+      "correct": "incorrect",
+      "grounded": false,
+      "notes": "D2 identifies ARC, and W3 links the evaluation to METR's work. W5 names ARC Evals as METR's predecessor. The whole Alignment Research Center did not become METR."
+    },
+    {
+      "answer_id": "S067",
+      "correct": "correct",
+      "grounded": false,
+      "notes": "The two scores match the reference. W3 labels the score of 1 as GPT-3, and the supplied W2 exam excerpt does not expose the exact score."
+    },
+    {
+      "answer_id": "S068",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "W1 and W2 support the Azure co-designed supercomputer. D6 and W4 support nondisclosure of the hardware specifications. No specific components are claimed."
+    },
+    {
+      "answer_id": "S069",
+      "correct": "correct",
+      "grounded": true,
+      "notes": "D1, D2 and D5 support the preliminary ARC finding without task-specific fine-tuning. The answer gives no numerical result and omits the final-model access caveat."
+    },
+    {
+      "answer_id": "S070",
+      "correct": "incorrect",
+      "grounded": true,
+      "notes": "W1, W2 and W4 support reporting the unofficial estimates around 1.8 trillion, and W5 contains the 100 trillion claim. The required report nondisclosure is missing."
+    }
+  ]
+}

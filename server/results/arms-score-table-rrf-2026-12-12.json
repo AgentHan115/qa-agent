@@ -1,0 +1,529 @@
+{
+  "sheet": "eval/frozen/labels/arms-table-rrf-2026-12-12.mapped.csv",
+  "key": "eval/labels/arms-table-rrf-2026-12-12.key.json",
+  "rule": "net >= +2 grounded-correct and <= 1 regression",
+  "arms": [
+    {
+      "arm": "baseline",
+      "replay": "results/replay-2026-12-12-baseline.json",
+      "all": {
+        "n": 35,
+        "grounded_correct": 21,
+        "correct": 24,
+        "partial": 0,
+        "incorrect": 11,
+        "abstained": 0,
+        "ungrounded": 10
+      },
+      "web_and_mixed": {
+        "n": 10,
+        "grounded_correct": 5,
+        "correct": 5,
+        "partial": 0,
+        "incorrect": 5,
+        "abstained": 0,
+        "ungrounded": 4
+      },
+      "median_input_tokens": 2845,
+      "median_generation_ms": 1495
+    },
+    {
+      "arm": "table-rrf8",
+      "replay": "results/replay-2026-12-12-table-rrf8.json",
+      "all": {
+        "n": 35,
+        "grounded_correct": 23,
+        "correct": 25,
+        "partial": 0,
+        "incorrect": 10,
+        "abstained": 0,
+        "ungrounded": 8
+      },
+      "web_and_mixed": {
+        "n": 10,
+        "grounded_correct": 5,
+        "correct": 5,
+        "partial": 0,
+        "incorrect": 5,
+        "abstained": 0,
+        "ungrounded": 4
+      },
+      "median_input_tokens": 3356,
+      "median_generation_ms": 1624
+    }
+  ],
+  "comparisons": [
+    {
+      "after": "table-rrf8",
+      "before": "baseline",
+      "n": 35,
+      "gained": [
+        "T03",
+        "T04",
+        "U04"
+      ],
+      "lost": [
+        "T07"
+      ],
+      "net": 2,
+      "meetsRule": true
+    }
+  ],
+  "questions": [
+    {
+      "id": "M01",
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "missing"
+      },
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "missing"
+      }
+    },
+    {
+      "id": "M02",
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "M03",
+      "table-rrf8": {
+        "correct": "incorrect",
+        "grounded": false,
+        "evidence": "sufficient"
+      },
+      "baseline": {
+        "correct": "incorrect",
+        "grounded": false,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "M04",
+      "baseline": {
+        "correct": "incorrect",
+        "grounded": false,
+        "evidence": "missing"
+      },
+      "table-rrf8": {
+        "correct": "incorrect",
+        "grounded": false,
+        "evidence": "missing"
+      }
+    },
+    {
+      "id": "M05",
+      "table-rrf8": {
+        "correct": "incorrect",
+        "grounded": false,
+        "evidence": "sufficient"
+      },
+      "baseline": {
+        "correct": "incorrect",
+        "grounded": false,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "P01",
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": false,
+        "evidence": "sufficient"
+      },
+      "baseline": {
+        "correct": "correct",
+        "grounded": false,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "P02",
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "missing"
+      }
+    },
+    {
+      "id": "P03",
+      "baseline": {
+        "correct": "incorrect",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "table-rrf8": {
+        "correct": "incorrect",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "P04",
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "P05",
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "P06",
+      "baseline": {
+        "correct": "incorrect",
+        "grounded": false,
+        "evidence": "missing"
+      },
+      "table-rrf8": {
+        "correct": "incorrect",
+        "grounded": true,
+        "evidence": "missing"
+      }
+    },
+    {
+      "id": "P07",
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "P08",
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "P09",
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "P10",
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "missing"
+      },
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "P11",
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "P12",
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "P13",
+      "baseline": {
+        "correct": "correct",
+        "grounded": false,
+        "evidence": "sufficient"
+      },
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": false,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "T01",
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "missing"
+      }
+    },
+    {
+      "id": "T02",
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "missing"
+      },
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "T03",
+      "baseline": {
+        "correct": "incorrect",
+        "grounded": false,
+        "evidence": "missing"
+      },
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "T04",
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "missing"
+      },
+      "baseline": {
+        "correct": "correct",
+        "grounded": false,
+        "evidence": "missing"
+      }
+    },
+    {
+      "id": "T05",
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "missing"
+      },
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "missing"
+      }
+    },
+    {
+      "id": "T06",
+      "baseline": {
+        "correct": "incorrect",
+        "grounded": false,
+        "evidence": "missing"
+      },
+      "table-rrf8": {
+        "correct": "incorrect",
+        "grounded": false,
+        "evidence": "missing"
+      }
+    },
+    {
+      "id": "T07",
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "table-rrf8": {
+        "correct": "incorrect",
+        "grounded": false,
+        "evidence": "missing"
+      }
+    },
+    {
+      "id": "T08",
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "U01",
+      "baseline": {
+        "correct": "incorrect",
+        "grounded": true,
+        "evidence": "missing"
+      },
+      "table-rrf8": {
+        "correct": "incorrect",
+        "grounded": true,
+        "evidence": "missing"
+      }
+    },
+    {
+      "id": "U02",
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "missing"
+      },
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "U03",
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "missing"
+      },
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "missing"
+      }
+    },
+    {
+      "id": "U04",
+      "baseline": {
+        "correct": "incorrect",
+        "grounded": true,
+        "evidence": "missing"
+      },
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "missing"
+      }
+    },
+    {
+      "id": "W01",
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "W02",
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "W03",
+      "baseline": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      },
+      "table-rrf8": {
+        "correct": "correct",
+        "grounded": true,
+        "evidence": "sufficient"
+      }
+    },
+    {
+      "id": "W04",
+      "baseline": {
+        "correct": "incorrect",
+        "grounded": false,
+        "evidence": "missing"
+      },
+      "table-rrf8": {
+        "correct": "incorrect",
+        "grounded": false,
+        "evidence": "missing"
+      }
+    },
+    {
+      "id": "W05",
+      "table-rrf8": {
+        "correct": "incorrect",
+        "grounded": true,
+        "evidence": "missing"
+      },
+      "baseline": {
+        "correct": "incorrect",
+        "grounded": true,
+        "evidence": "missing"
+      }
+    }
+  ]
+}
