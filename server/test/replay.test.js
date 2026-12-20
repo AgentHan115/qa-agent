@@ -8,6 +8,7 @@ import {
   compareArms,
   diagnose,
   evidenceStatus,
+  squash,
   groundedCorrect,
   parseCorrect,
   parseGrounded,
@@ -52,6 +53,14 @@ test("evidenceStatus checks document quotes, ignoring whitespace", () => {
   assert.equal(evidenceStatus(q, [doc("reduced  by\n82% compared to"), doc("toxic 0.73% of the time")]), "sufficient");
   assert.equal(evidenceStatus(q, [doc("reduced by 82% compared to")]), "partial");
   assert.equal(evidenceStatus(q, [doc("unrelated")]), "missing");
+});
+
+test("evidenceStatus ignores table-cell separators, so table-aware chunks match the dataset's quotes", () => {
+  // T04: the quote was taken from the PDFLoader text, where cells are glued.
+  const q = { id: "T04", needs: "doc", evidence: ["AP Calculus BC4 (43rd - 59th)4 (43rd - 59th)1 (0th - 7th)"] };
+  const tableAware = "[Table 1. GPT performance on academic and professional exams.]\nAP Calculus BC | 4 (43rd - 59th) | 4 (43rd - 59th) | 1 (0th - 7th)\nAP Chemistry";
+  assert.equal(evidenceStatus(q, [doc(tableAware)]), "sufficient");
+  assert.equal(evidenceStatus(q, [doc("AP Calculus BC4 (43rd - 59th)4 (43rd - 59th)1 (0th - 7th)")]), "sufficient");
 });
 
 test("evidenceStatus uses the answer pattern for web questions and both parts for mixed ones", () => {
@@ -114,4 +123,8 @@ test("compareArms applies the pre-set rule: net >= +2 and at most one regression
   assert.equal(compareArms(wide, { A: true, B: true, C: false, D: false, E: true, F: true }).meetsRule, false);
   // Questions missing from one side are left out, not counted as losses.
   assert.equal(compareArms({ A: true, B: false }, { B: true }).n, 1);
+});
+
+test("squash is the one matcher: lowercase, no whitespace, no cell separators", () => {
+  assert.equal(squash("AP Calculus BC | 4 (43rd)\n| X"), "apcalculusbc4(43rd)x");
 });

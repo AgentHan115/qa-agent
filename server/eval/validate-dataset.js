@@ -10,6 +10,7 @@
 import { readFileSync } from "fs";
 import { createHash } from "crypto";
 import { PDFLoader } from "@langchain/community/document_loaders/fs/pdf";
+import { squash } from "./replay.js";
 
 const [datasetPath, pdfPath] = process.argv.slice(2);
 if (!datasetPath || !pdfPath) {
@@ -22,9 +23,6 @@ const NEEDS = ["doc", "web", "both"];
 
 // PDF text extraction is erratic about spaces (table columns are glued
 // together), so compare with all whitespace removed.
-// Whitespace and table-cell separators (lib/pdf-tables.js) are ignored, so the
-// dataset's quotes match chunks from either PDF loader.
-const squash = (s) => s.toLowerCase().replace(/[\s|]+/g, "");
 
 const dataset = JSON.parse(readFileSync(datasetPath, "utf8"));
 const errors = [];

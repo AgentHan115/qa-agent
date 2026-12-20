@@ -12,7 +12,7 @@ Facts are verified from the repo (code, commit messages, `server/results/`, READ
 2. **Check git state.** `main` holds the current work (fast-forwarded from `qa-agent-hardening` on 2026-10-25). The project as it was before this work is tag `original` (`e1a9a25`).
    - Tags: `original`, `baseline-dual`, `step1-hybrid`, `step2-reliability`.
    - Last results commit when this was updated: `b63dd09` (table-aware + RRF replays, 2026-12-12); the graded score and labels are in the commit after it.
-3. **Run the checks.** `npm test --prefix server` should give 91 pass (94 tests, 3 skipped; checked 2026-12-12). One integration test needs Chroma and the demo PDF, otherwise it's skipped. `CI=true npm test --prefix frontend` should give 4 pass.
+3. **Run the checks.** `npm test --prefix server` should give 94 pass (97 tests, 3 skipped; checked 2026-12-19). The 3 ingestion integration tests need Chroma and the demo PDF, otherwise they're skipped (97/97 pass with Chroma up). `CI=true npm test --prefix frontend` should give 4 pass.
 4. **Check the dataset:** `npm run eval:validate --prefix server` should print "All gold pages verified". It needs `sh server/scripts/fetch-demo-doc.sh` first.
 5. **Current state: Step 4, the retrieval round, the first SGLang round and the search API comparison are measured. Table-aware ingestion + RRF top-8 is measured end to end and meets the pre-set rule (23 vs 21 of 35), and is the production default since 2026-12-12.**
    - Human-graded baseline: end-to-end **16/35** grounded-correct under the clarified rubric (20/35 in the first grading), **26/35** with gold evidence. Details in [§8](#8-benchmark-results-and-how-to-read-them).
@@ -319,6 +319,7 @@ Full tables in [evaluation.md](evaluation.md#table-aware-ingestion-2026-11-03-en
   - Verified: production `retrieveDocuments` returned the same chunks as the `table-rrf8` capture on 35/35, and `RETRIEVAL_METHOD=vector` matched the baseline capture on 35/35.
   - `capture-contexts.js` still defaults to `--retriever=vector` with `--vector-k=5`, so earlier captures stay repeatable.
   - Existing documents keep their old chunks until re-ingested (`POST /documents/:id/reingest`).
+  - The demo document `4f6d1f1d` was re-ingested table-aware on 2026-12-12 (686 chunks, identical in text, page and order to `2f0a88f4`; production retrieval on it matches the `table-rrf8` capture 35/35). Its old 682 chunks, embeddings included, were first copied to the Chroma collection `backup-4f6d1f1d-pre-table-aware` (verified identical); point a retrieval sweep at that collection to reproduce the old baseline.
 - **Claim limits:**
   - Net +2 is exactly the threshold, on 35 questions and one grader.
   - It changes chunk text and the retriever (and 5 → 8 chunks) at once.
@@ -433,7 +434,7 @@ Each of these changes retrieval or answer behaviour, so it should be measured in
 
 **Update 2026-10-24:** steps 1, 2 (document part only) and 4 below are done; see §8 and §13. Open, in suggested order:
 1. **SGLang follow-ups:** (`max_tokens` 256 done 2026-10-25: see §8) measure what `--enable-deterministic-inference` costs; prompt-layout experiments for the radix cache.
-2. **Retrieval precision fix:** table-aware chunks + RRF top-8 met the pre-set rule end to end on 2026-12-12 (23 vs 21 of 35, §8). Adopted as the production default on 2026-12-12; documents ingested earlier need re-ingestion to get table-aware chunks. Optional follow-ups: fix the automated evidence check for table-aware chunks (it marks T04/U04 `missing`); improve column headers (T07 read the wrong column); an ablation to separate chunking from the retriever.
+2. **Retrieval precision fix:** table-aware chunks + RRF top-8 met the pre-set rule end to end on 2026-12-12 (23 vs 21 of 35, §8). Adopted as the production default on 2026-12-12; documents ingested earlier need re-ingestion to get table-aware chunks. The evidence check for table-aware chunks was fixed on 2026-12-19 (one shared `squash` in `eval/replay.js`; corrected `table-rrf8` evidence 26 sufficient / 2 partial / 7 missing, see evaluation.md). Optional follow-ups: improve column headers (T07 read the wrong column); an ablation to separate chunking from the retriever.
 
    A reranker stays deferred.
 3. ~~Search API comparison~~ done 2026-10-26 (§8). Possible follow-up: a third provider (Tavily, Brave or Exa), and timezone-aware handling of Querit's `page_age`.

@@ -31,7 +31,10 @@ export const planCalls = (frozen, ids, conditions = CONDITIONS) =>
 // ---------------------------------------------------------------------------
 // Layer 2: was the gold evidence in the context the model saw?
 // ---------------------------------------------------------------------------
-const squash = (s) => s.toLowerCase().replace(/\s+/g, "");
+// Evidence matching, shared by every eval tool that checks whether a quote is
+// in a text. Whitespace and table-cell separators (lib/pdf-tables.js) are
+// ignored, so the dataset's quotes match chunks from either PDF loader.
+export const squash = (s) => s.toLowerCase().replace(/[\s|]+/g, "");
 
 // The facts a web snippet must contain to answer each web/mixed question.
 // A heuristic stand-in for gold web evidence: the dataset has no snippet-level

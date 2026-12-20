@@ -66,6 +66,7 @@ import { ChromaClient } from "chromadb";
 import { prepareContext } from "../pipeline/answer.js";
 import { retrieveVector } from "../pipeline/retrieve.js";
 import { createRrfRetriever, createVectorPlusKeywordRetriever } from "./retrievers.js";
+import { squash } from "./replay.js";
 import { INSTRUCTIONS } from "../pipeline/context.js";
 import { normalizeResult } from "../search/provider.js";
 import { createSerpApiProvider } from "../search/serpapi.js";
@@ -85,9 +86,6 @@ if (!documentId) {
 }
 
 const sha1 = (s) => createHash("sha1").update(s).digest("hex");
-// Whitespace and table-cell separators (lib/pdf-tables.js) are ignored, so the
-// dataset's quotes match chunks from either PDF loader.
-const squash = (s) => s.toLowerCase().replace(/[\s|]+/g, "");
 
 const loadJson = (path, what) => {
   const text = readFileSync(path, "utf8");

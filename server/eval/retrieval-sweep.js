@@ -29,6 +29,7 @@ import { Chroma } from "@langchain/community/vectorstores/chroma";
 import { ChromaClient } from "chromadb";
 import { createEmbeddings, embeddingConfig, formatQuery } from "../lib/llm.js";
 import { createBm25, DATASET_TUNED_STOPWORDS, GENERIC_STOPWORDS, interleave, reciprocalRankFusion } from "../lib/bm25.js";
+import { squash } from "./replay.js";
 
 const argValue = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=").slice(1).join("=");
 const documentId = argValue("documentId");
@@ -50,9 +51,6 @@ const datasetPath = argValue("dataset") || "eval/datasets/gpt4-report.v1.json";
 const dataset = JSON.parse(readFileSync(datasetPath, "utf8"));
 const compare = argValue("compare") && JSON.parse(readFileSync(argValue("compare"), "utf8"));
 
-// Whitespace and table-cell separators (lib/pdf-tables.js) are ignored, so the
-// dataset's quotes match chunks from either PDF loader.
-const squash = (s) => s.toLowerCase().replace(/[\s|]+/g, "");
 const chromaUrl = process.env.CHROMA_URL || "http://localhost:8000";
 const store = new Chroma(createEmbeddings(), { collectionName: documentId, url: chromaUrl });
 
