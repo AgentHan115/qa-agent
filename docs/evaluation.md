@@ -239,6 +239,35 @@ Limits: n = 35 (10 need the web), one capture day, one grader, one run per arm. 
 
 **Limits:** the 11 pt gap and the caption pattern were chosen by looking at this PDF and may not carry over to others. Blinding hides the arm but not the sources: table chunks start with a `[Table N. ...]` header.
 
+## Paraphrase stress test (2026-12-19): RRF's advantage depends on the questions' wording
+
+**Why:** every retrieval choice so far was made and checked on the same 30 document questions, which were written while reading the report. Keyword retrieval (BM25, and so RRF) gains when a question shares words with its evidence. The plan and reading rules were committed before the run ([plan](../server/results/paraphrase-2026-12-19.plan.md), `b98ac7c`).
+
+**Questions:** the 30 document questions reworded ([dataset](../server/eval/datasets/gpt4-report.v1.paraphrased.json), approved by the project owner): same meaning and answer, names a user would type kept (GPT-4, MMLU, HumanEval, AP Calculus BC, ...), other words found in the evidence replaced. Word overlap with the evidence quotes 0.29 → 0.08.
+
+**Runs:** four layer-2 sweeps at `b98ac7c`, clean tree, generic stopwords. The two original-question sweeps reproduce the 2026-11-03 sweeps question by question for all 12 method/k pairs. Of 30, evidence sufficient:
+
+| Retriever | Table-aware, original | Table-aware, **paraphrased** | Old chunks, original | Old chunks, **paraphrased** |
+|---|---|---|---|---|
+| Vector k = 5 | 19 | 16 | 17 | 11 |
+| Vector k = 8 | 21 | **19** | 20 | 16 |
+| BM25 k = 8 | 24 | 10 | 21 | 9 |
+| **RRF k = 8** (production) | **25** | **16** | 20 | 13 |
+| Interleave k = 8 | 24 | 17 | 23 | 13 |
+
+Sweeps: table-aware [original](../server/results/retrieval-sweep-2026-12-20T07-31-59-438Z.json), [paraphrased](../server/results/retrieval-sweep-2026-12-20T07-32-01-447Z.json); old chunks (`backup-4f6d1f1d-pre-table-aware`) [original](../server/results/retrieval-sweep-2026-12-20T07-32-03-562Z.json), [paraphrased](../server/results/retrieval-sweep-2026-12-20T07-32-05-640Z.json).
+
+**Reading rules (set before the run):**
+- **Lexical-overlap dependence: yes.** On table-aware chunks at k = 8, RRF drops 9 (25 → 16; loses P01, P02, P04, P07, P10, U02, M02, M03, M04, M05; gains T06) while vector drops 2 (21 → 19; loses P04, P07, M05; gains T06). 9 − 2 = 7, well past the threshold of 3. BM25 alone falls from 24 to 10; its evidence MRR from 0.58 to 0.18, while vector's stays at 0.42.
+- **Production check: passes.** Production (table-aware, RRF top-8) retrieves 16 paraphrased questions against 11 for the old production (old chunks, vector top-5), so the 12/12 change is still an improvement under rewording.
+
+**What else it shows:**
+- **On paraphrased questions RRF adds nothing over vector at the same k.** Table-aware vector top-8 gets 19; RRF top-8 gets 16, and every question RRF gets, vector gets too (vector alone: P01, M02, M03). With few shared words, BM25's list is mostly noise and pushes vector's hits out of the fused top 8.
+- **Table-aware chunks help either way:** vector top-8 16 → 19 and RRF top-8 13 → 16 on paraphrased questions. Mostly the table questions keep their evidence because names like "HumanEval" and "AP Calculus BC" were kept.
+- **Most of the 12/12 layer-2 gain was more context, not fusion, once wording is controlled:** on paraphrased questions, old vector top-5 → table-aware vector top-8 is 11 → 19.
+
+**What it doesn't show:** real users' wording is somewhere between the two sets: the originals were written from the passages, the paraphrases were written to avoid them. One set of paraphrases by one writer. Layer 2 only; no answers were generated. No production change follows from the pre-set rules; whether to move to table-aware vector top-8, or a fusion that weights vector more, would need its own plan and an end-to-end run. An agentic retriever that writes its own keyword queries could make BM25 useful again, and this paraphrased set is the natural test for it.
+
 ## Earlier results
 
 [scripts/eval.js](../server/scripts/eval.js) runs the dataset live through `/chat` and grades with an LLM judge. Its 2026-10-20 runs ([docs](../server/results/eval-2026-10-20T00-56-34-170Z.json), [web](../server/results/eval-2026-10-20T01-07-20-397Z.json), [hybrid](../server/results/eval-2026-10-20T01-20-53-949Z.json)) used the same Qwen3-8B as judge, which turned out **too lenient to trust**: it passed most "I don't know" answers and some wrong facts. Their judged pass rates (30/35, 23/35, 29/35) are not quality numbers. The retrieval metrics and latencies in those files are still valid.

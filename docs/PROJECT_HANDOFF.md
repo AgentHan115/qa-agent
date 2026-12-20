@@ -325,6 +325,14 @@ Full tables in [evaluation.md](evaluation.md#table-aware-ingestion-2026-11-03-en
   - It changes chunk text and the retriever (and 5 → 8 chunks) at once.
   - The 11 pt threshold was chosen on this PDF.
 
+### Paraphrase stress test (2026-12-19): layer 2
+
+Full tables in [evaluation.md](evaluation.md#paraphrase-stress-test-2026-12-19-rrfs-advantage-depends-on-the-questions-wording).
+- **Set-up:** 30 document questions reworded (word overlap with evidence 0.29 → 0.08; [dataset](../server/eval/datasets/gpt4-report.v1.paraphrased.json), approved by the owner); plan and rules committed first (`b98ac7c`); four sweeps (original/paraphrased × table-aware/old chunks), originals reproduce 11/03 exactly.
+- **Result (k = 8, table-aware):** RRF 25 → **16**, vector 21 → **19**, BM25 24 → 10. RRF drops 7 more than vector: its advantage depends on wording. On paraphrased questions vector top-8 beats RRF top-8 (19 vs 16), and RRF's hits are a subset of vector's.
+- **Production check passes:** table-aware RRF top-8 16 vs old vector top-5 11 on paraphrased questions. No production change follows from the pre-set rules.
+- **Use it for:** any future retriever comparison (including the agentic version), report both question sets.
+
 ### SGLang (2026-10-24)
 
 Host and settings in [§4](#4-runtime--model-setup); full results in [evaluation.md](evaluation.md#sglang-on-a-consumer-gpu-2026-10-24).
@@ -434,7 +442,7 @@ Each of these changes retrieval or answer behaviour, so it should be measured in
 
 **Update 2026-10-24:** steps 1, 2 (document part only) and 4 below are done; see §8 and §13. Open, in suggested order:
 1. **SGLang follow-ups:** (`max_tokens` 256 done 2026-10-25: see §8) measure what `--enable-deterministic-inference` costs; prompt-layout experiments for the radix cache.
-2. **Retrieval precision fix:** table-aware chunks + RRF top-8 met the pre-set rule end to end on 2026-12-12 (23 vs 21 of 35, §8). Adopted as the production default on 2026-12-12; documents ingested earlier need re-ingestion to get table-aware chunks. The evidence check for table-aware chunks was fixed on 2026-12-19 (one shared `squash` in `eval/replay.js`; corrected `table-rrf8` evidence 26 sufficient / 2 partial / 7 missing, see evaluation.md). Optional follow-ups: improve column headers (T07 read the wrong column); an ablation to separate chunking from the retriever.
+2. **Retrieval precision fix:** table-aware chunks + RRF top-8 met the pre-set rule end to end on 2026-12-12 (23 vs 21 of 35, §8). Adopted as the production default on 2026-12-12; documents ingested earlier need re-ingestion to get table-aware chunks. The evidence check for table-aware chunks was fixed on 2026-12-19 (one shared `squash` in `eval/replay.js`; corrected `table-rrf8` evidence 26 sufficient / 2 partial / 7 missing, see evaluation.md). Paraphrase stress test (2026-12-19, §8): RRF's layer-2 advantage depends on wording; on paraphrased questions table-aware vector top-8 (19) beats RRF top-8 (16), though production still beats the old setup (16 vs 11). Optional follow-ups: a planned end-to-end comparison of table-aware vector top-8 vs RRF top-8 (or a vector-weighted fusion) on both question sets; improve column headers (T07 read the wrong column).
 
    A reranker stays deferred.
 3. ~~Search API comparison~~ done 2026-10-26 (§8). Possible follow-up: a third provider (Tavily, Brave or Exa), and timezone-aware handling of Querit's `page_age`.

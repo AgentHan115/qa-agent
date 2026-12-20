@@ -1,0 +1,6987 @@
+{
+  "runAt": "2026-12-20T07:32:05.640Z",
+  "git": {
+    "commit": "b98ac7c1143d5d6c746eb0fcd16baec1098a3f19",
+    "dirty": false
+  },
+  "documentId": "backup-4f6d1f1d-pre-table-aware",
+  "chunks": 682,
+  "dataset": {
+    "path": "eval/datasets/gpt4-report.v1.paraphrased.json",
+    "version": "1"
+  },
+  "embedding": {
+    "baseURL": "http://localhost:11434/v1",
+    "model": "qwen3-embedding:0.6b",
+    "queryInstruction": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+    "batchSize": 32
+  },
+  "ks": [
+    3,
+    5,
+    8
+  ],
+  "methods": [
+    "vector",
+    "bm25",
+    "rrf",
+    "interleave"
+  ],
+  "fusion_depth": 50,
+  "stopwords": "generic",
+  "compared_with": null,
+  "summary": {
+    "vector": {
+      "3": {
+        "all": {
+          "n": 30,
+          "sufficient": 11,
+          "partial": 2,
+          "missing": 17,
+          "evidence_mrr": 0.283,
+          "gold_page_hit": 26,
+          "median_chunk_chars": 1251
+        },
+        "by_category": {
+          "doc_prose": {
+            "n": 13,
+            "sufficient": 6,
+            "partial": 2,
+            "missing": 5,
+            "evidence_mrr": 0.449,
+            "gold_page_hit": 10,
+            "median_chunk_chars": 1373
+          },
+          "doc_table": {
+            "n": 8,
+            "sufficient": 3,
+            "partial": 0,
+            "missing": 5,
+            "evidence_mrr": 0.146,
+            "gold_page_hit": 8,
+            "median_chunk_chars": 1164
+          },
+          "doc_undisclosed": {
+            "n": 4,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 4,
+            "evidence_mrr": 0,
+            "gold_page_hit": 3,
+            "median_chunk_chars": 1132
+          },
+          "mixed": {
+            "n": 5,
+            "sufficient": 2,
+            "partial": 0,
+            "missing": 3,
+            "evidence_mrr": 0.3,
+            "gold_page_hit": 5,
+            "median_chunk_chars": 1172
+          }
+        }
+      },
+      "5": {
+        "all": {
+          "n": 30,
+          "sufficient": 11,
+          "partial": 2,
+          "missing": 17,
+          "evidence_mrr": 0.283,
+          "gold_page_hit": 27,
+          "median_chunk_chars": 2076
+        },
+        "by_category": {
+          "doc_prose": {
+            "n": 13,
+            "sufficient": 6,
+            "partial": 2,
+            "missing": 5,
+            "evidence_mrr": 0.449,
+            "gold_page_hit": 11,
+            "median_chunk_chars": 2233
+          },
+          "doc_table": {
+            "n": 8,
+            "sufficient": 3,
+            "partial": 0,
+            "missing": 5,
+            "evidence_mrr": 0.146,
+            "gold_page_hit": 8,
+            "median_chunk_chars": 2078
+          },
+          "doc_undisclosed": {
+            "n": 4,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 4,
+            "evidence_mrr": 0,
+            "gold_page_hit": 3,
+            "median_chunk_chars": 1853
+          },
+          "mixed": {
+            "n": 5,
+            "sufficient": 2,
+            "partial": 0,
+            "missing": 3,
+            "evidence_mrr": 0.3,
+            "gold_page_hit": 5,
+            "median_chunk_chars": 2035
+          }
+        }
+      },
+      "8": {
+        "all": {
+          "n": 30,
+          "sufficient": 16,
+          "partial": 1,
+          "missing": 13,
+          "evidence_mrr": 0.302,
+          "gold_page_hit": 27,
+          "median_chunk_chars": 3408
+        },
+        "by_category": {
+          "doc_prose": {
+            "n": 13,
+            "sufficient": 8,
+            "partial": 1,
+            "missing": 4,
+            "evidence_mrr": 0.46,
+            "gold_page_hit": 11,
+            "median_chunk_chars": 3490
+          },
+          "doc_table": {
+            "n": 8,
+            "sufficient": 5,
+            "partial": 0,
+            "missing": 3,
+            "evidence_mrr": 0.179,
+            "gold_page_hit": 8,
+            "median_chunk_chars": 3286
+          },
+          "doc_undisclosed": {
+            "n": 4,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 4,
+            "evidence_mrr": 0,
+            "gold_page_hit": 3,
+            "median_chunk_chars": 3264
+          },
+          "mixed": {
+            "n": 5,
+            "sufficient": 3,
+            "partial": 0,
+            "missing": 2,
+            "evidence_mrr": 0.329,
+            "gold_page_hit": 5,
+            "median_chunk_chars": 3423
+          }
+        }
+      }
+    },
+    "bm25": {
+      "3": {
+        "all": {
+          "n": 30,
+          "sufficient": 4,
+          "partial": 0,
+          "missing": 26,
+          "evidence_mrr": 0.1,
+          "gold_page_hit": 13,
+          "median_chunk_chars": 1316
+        },
+        "by_category": {
+          "doc_prose": {
+            "n": 13,
+            "sufficient": 2,
+            "partial": 0,
+            "missing": 11,
+            "evidence_mrr": 0.077,
+            "gold_page_hit": 7,
+            "median_chunk_chars": 1325
+          },
+          "doc_table": {
+            "n": 8,
+            "sufficient": 2,
+            "partial": 0,
+            "missing": 6,
+            "evidence_mrr": 0.25,
+            "gold_page_hit": 4,
+            "median_chunk_chars": 1352
+          },
+          "doc_undisclosed": {
+            "n": 4,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 4,
+            "evidence_mrr": 0,
+            "gold_page_hit": 0,
+            "median_chunk_chars": 1411
+          },
+          "mixed": {
+            "n": 5,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 5,
+            "evidence_mrr": 0,
+            "gold_page_hit": 2,
+            "median_chunk_chars": 1141
+          }
+        }
+      },
+      "5": {
+        "all": {
+          "n": 30,
+          "sufficient": 7,
+          "partial": 0,
+          "missing": 23,
+          "evidence_mrr": 0.123,
+          "gold_page_hit": 16,
+          "median_chunk_chars": 2147
+        },
+        "by_category": {
+          "doc_prose": {
+            "n": 13,
+            "sufficient": 3,
+            "partial": 0,
+            "missing": 10,
+            "evidence_mrr": 0.096,
+            "gold_page_hit": 7,
+            "median_chunk_chars": 2192
+          },
+          "doc_table": {
+            "n": 8,
+            "sufficient": 4,
+            "partial": 0,
+            "missing": 4,
+            "evidence_mrr": 0.306,
+            "gold_page_hit": 5,
+            "median_chunk_chars": 2164
+          },
+          "doc_undisclosed": {
+            "n": 4,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 4,
+            "evidence_mrr": 0,
+            "gold_page_hit": 1,
+            "median_chunk_chars": 2239
+          },
+          "mixed": {
+            "n": 5,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 5,
+            "evidence_mrr": 0,
+            "gold_page_hit": 3,
+            "median_chunk_chars": 2011
+          }
+        }
+      },
+      "8": {
+        "all": {
+          "n": 30,
+          "sufficient": 9,
+          "partial": 0,
+          "missing": 21,
+          "evidence_mrr": 0.133,
+          "gold_page_hit": 21,
+          "median_chunk_chars": 3483
+        },
+        "by_category": {
+          "doc_prose": {
+            "n": 13,
+            "sufficient": 4,
+            "partial": 0,
+            "missing": 9,
+            "evidence_mrr": 0.106,
+            "gold_page_hit": 10,
+            "median_chunk_chars": 3558
+          },
+          "doc_table": {
+            "n": 8,
+            "sufficient": 5,
+            "partial": 0,
+            "missing": 3,
+            "evidence_mrr": 0.327,
+            "gold_page_hit": 7,
+            "median_chunk_chars": 3483
+          },
+          "doc_undisclosed": {
+            "n": 4,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 4,
+            "evidence_mrr": 0,
+            "gold_page_hit": 1,
+            "median_chunk_chars": 3614
+          },
+          "mixed": {
+            "n": 5,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 5,
+            "evidence_mrr": 0,
+            "gold_page_hit": 3,
+            "median_chunk_chars": 3333
+          }
+        }
+      }
+    },
+    "rrf": {
+      "3": {
+        "all": {
+          "n": 30,
+          "sufficient": 5,
+          "partial": 1,
+          "missing": 24,
+          "evidence_mrr": 0.15,
+          "gold_page_hit": 17,
+          "median_chunk_chars": 1224
+        },
+        "by_category": {
+          "doc_prose": {
+            "n": 13,
+            "sufficient": 3,
+            "partial": 1,
+            "missing": 9,
+            "evidence_mrr": 0.231,
+            "gold_page_hit": 8,
+            "median_chunk_chars": 1397
+          },
+          "doc_table": {
+            "n": 8,
+            "sufficient": 2,
+            "partial": 0,
+            "missing": 6,
+            "evidence_mrr": 0.188,
+            "gold_page_hit": 5,
+            "median_chunk_chars": 1168
+          },
+          "doc_undisclosed": {
+            "n": 4,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 4,
+            "evidence_mrr": 0,
+            "gold_page_hit": 1,
+            "median_chunk_chars": 1344
+          },
+          "mixed": {
+            "n": 5,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 5,
+            "evidence_mrr": 0,
+            "gold_page_hit": 3,
+            "median_chunk_chars": 1185
+          }
+        }
+      },
+      "5": {
+        "all": {
+          "n": 30,
+          "sufficient": 8,
+          "partial": 2,
+          "missing": 20,
+          "evidence_mrr": 0.182,
+          "gold_page_hit": 19,
+          "median_chunk_chars": 2111
+        },
+        "by_category": {
+          "doc_prose": {
+            "n": 13,
+            "sufficient": 4,
+            "partial": 2,
+            "missing": 7,
+            "evidence_mrr": 0.269,
+            "gold_page_hit": 10,
+            "median_chunk_chars": 2278
+          },
+          "doc_table": {
+            "n": 8,
+            "sufficient": 4,
+            "partial": 0,
+            "missing": 4,
+            "evidence_mrr": 0.244,
+            "gold_page_hit": 5,
+            "median_chunk_chars": 2014
+          },
+          "doc_undisclosed": {
+            "n": 4,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 4,
+            "evidence_mrr": 0,
+            "gold_page_hit": 1,
+            "median_chunk_chars": 2188
+          },
+          "mixed": {
+            "n": 5,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 5,
+            "evidence_mrr": 0,
+            "gold_page_hit": 3,
+            "median_chunk_chars": 2073
+          }
+        }
+      },
+      "8": {
+        "all": {
+          "n": 30,
+          "sufficient": 13,
+          "partial": 0,
+          "missing": 17,
+          "evidence_mrr": 0.196,
+          "gold_page_hit": 23,
+          "median_chunk_chars": 3413
+        },
+        "by_category": {
+          "doc_prose": {
+            "n": 13,
+            "sufficient": 8,
+            "partial": 0,
+            "missing": 5,
+            "evidence_mrr": 0.293,
+            "gold_page_hit": 11,
+            "median_chunk_chars": 3536
+          },
+          "doc_table": {
+            "n": 8,
+            "sufficient": 5,
+            "partial": 0,
+            "missing": 3,
+            "evidence_mrr": 0.259,
+            "gold_page_hit": 7,
+            "median_chunk_chars": 3324
+          },
+          "doc_undisclosed": {
+            "n": 4,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 4,
+            "evidence_mrr": 0,
+            "gold_page_hit": 1,
+            "median_chunk_chars": 3327
+          },
+          "mixed": {
+            "n": 5,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 5,
+            "evidence_mrr": 0,
+            "gold_page_hit": 4,
+            "median_chunk_chars": 3361
+          }
+        }
+      }
+    },
+    "interleave": {
+      "3": {
+        "all": {
+          "n": 30,
+          "sufficient": 9,
+          "partial": 2,
+          "missing": 19,
+          "evidence_mrr": 0.256,
+          "gold_page_hit": 24,
+          "median_chunk_chars": 1224
+        },
+        "by_category": {
+          "doc_prose": {
+            "n": 13,
+            "sufficient": 5,
+            "partial": 2,
+            "missing": 6,
+            "evidence_mrr": 0.41,
+            "gold_page_hit": 10,
+            "median_chunk_chars": 1312
+          },
+          "doc_table": {
+            "n": 8,
+            "sufficient": 2,
+            "partial": 0,
+            "missing": 6,
+            "evidence_mrr": 0.125,
+            "gold_page_hit": 7,
+            "median_chunk_chars": 1137
+          },
+          "doc_undisclosed": {
+            "n": 4,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 4,
+            "evidence_mrr": 0,
+            "gold_page_hit": 3,
+            "median_chunk_chars": 1378
+          },
+          "mixed": {
+            "n": 5,
+            "sufficient": 2,
+            "partial": 0,
+            "missing": 3,
+            "evidence_mrr": 0.267,
+            "gold_page_hit": 4,
+            "median_chunk_chars": 1141
+          }
+        }
+      },
+      "5": {
+        "all": {
+          "n": 30,
+          "sufficient": 11,
+          "partial": 2,
+          "missing": 17,
+          "evidence_mrr": 0.269,
+          "gold_page_hit": 27,
+          "median_chunk_chars": 2111
+        },
+        "by_category": {
+          "doc_prose": {
+            "n": 13,
+            "sufficient": 6,
+            "partial": 2,
+            "missing": 5,
+            "evidence_mrr": 0.426,
+            "gold_page_hit": 11,
+            "median_chunk_chars": 2263
+          },
+          "doc_table": {
+            "n": 8,
+            "sufficient": 3,
+            "partial": 0,
+            "missing": 5,
+            "evidence_mrr": 0.15,
+            "gold_page_hit": 8,
+            "median_chunk_chars": 2041
+          },
+          "doc_undisclosed": {
+            "n": 4,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 4,
+            "evidence_mrr": 0,
+            "gold_page_hit": 3,
+            "median_chunk_chars": 2112
+          },
+          "mixed": {
+            "n": 5,
+            "sufficient": 2,
+            "partial": 0,
+            "missing": 3,
+            "evidence_mrr": 0.267,
+            "gold_page_hit": 5,
+            "median_chunk_chars": 2024
+          }
+        }
+      },
+      "8": {
+        "all": {
+          "n": 30,
+          "sufficient": 13,
+          "partial": 2,
+          "missing": 15,
+          "evidence_mrr": 0.279,
+          "gold_page_hit": 27,
+          "median_chunk_chars": 3377
+        },
+        "by_category": {
+          "doc_prose": {
+            "n": 13,
+            "sufficient": 7,
+            "partial": 2,
+            "missing": 4,
+            "evidence_mrr": 0.435,
+            "gold_page_hit": 11,
+            "median_chunk_chars": 3535
+          },
+          "doc_table": {
+            "n": 8,
+            "sufficient": 4,
+            "partial": 0,
+            "missing": 4,
+            "evidence_mrr": 0.171,
+            "gold_page_hit": 8,
+            "median_chunk_chars": 3268
+          },
+          "doc_undisclosed": {
+            "n": 4,
+            "sufficient": 0,
+            "partial": 0,
+            "missing": 4,
+            "evidence_mrr": 0,
+            "gold_page_hit": 3,
+            "median_chunk_chars": 3275
+          },
+          "mixed": {
+            "n": 5,
+            "sufficient": 2,
+            "partial": 0,
+            "missing": 3,
+            "evidence_mrr": 0.267,
+            "gold_page_hit": 5,
+            "median_chunk_chars": 3366
+          }
+        }
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "P01",
+      "category": "doc_prose",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              10,
+              10,
+              32
+            ],
+            "chunk_chars": 1442,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              10,
+              10,
+              32,
+              65,
+              62
+            ],
+            "chunk_chars": 1996,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              10,
+              10,
+              32,
+              65,
+              62,
+              14,
+              11,
+              3
+            ],
+            "chunk_chars": 3051,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              8,
+              2,
+              38
+            ],
+            "chunk_chars": 768,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              8,
+              2,
+              38,
+              60,
+              27
+            ],
+            "chunk_chars": 1687,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              8,
+              2,
+              38,
+              60,
+              27,
+              1,
+              25,
+              59
+            ],
+            "chunk_chars": 3035,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              3,
+              2,
+              32
+            ],
+            "chunk_chars": 1176,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              3,
+              2,
+              32,
+              66,
+              29
+            ],
+            "chunk_chars": 2158,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              3,
+              2,
+              32,
+              66,
+              29,
+              10,
+              32,
+              6
+            ],
+            "chunk_chars": 3556,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              10,
+              8,
+              10
+            ],
+            "chunk_chars": 1086,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              10,
+              8,
+              10,
+              2,
+              32
+            ],
+            "chunk_chars": 2005,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              10,
+              8,
+              10,
+              2,
+              32,
+              38,
+              65,
+              60
+            ],
+            "chunk_chars": 2749,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "category": "doc_prose",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              61,
+              41,
+              37
+            ],
+            "chunk_chars": 1447,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              61,
+              41,
+              37,
+              62,
+              42
+            ],
+            "chunk_chars": 2386,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              61,
+              41,
+              37,
+              62,
+              42,
+              62,
+              42,
+              11
+            ],
+            "chunk_chars": 3776,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              61,
+              2,
+              7
+            ],
+            "chunk_chars": 1390,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              61,
+              2,
+              7,
+              37,
+              59
+            ],
+            "chunk_chars": 2359,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              61,
+              2,
+              7,
+              37,
+              59,
+              45,
+              61,
+              32
+            ],
+            "chunk_chars": 3770,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              61,
+              37,
+              42
+            ],
+            "chunk_chars": 1463,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              61,
+              37,
+              42,
+              61,
+              45
+            ],
+            "chunk_chars": 2381,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              61,
+              37,
+              42,
+              61,
+              45,
+              11,
+              13,
+              12
+            ],
+            "chunk_chars": 3723,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              61,
+              41,
+              2
+            ],
+            "chunk_chars": 1412,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              61,
+              41,
+              2,
+              37,
+              7
+            ],
+            "chunk_chars": 2347,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              61,
+              41,
+              2,
+              37,
+              7,
+              62,
+              42,
+              59
+            ],
+            "chunk_chars": 3766,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "category": "doc_prose",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              2,
+              2,
+              1
+            ],
+            "chunk_chars": 1373,
+            "quote_ranks": [
+              null,
+              1
+            ],
+            "evidence": "partial",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              2,
+              2,
+              1,
+              4,
+              2
+            ],
+            "chunk_chars": 2271,
+            "quote_ranks": [
+              null,
+              1
+            ],
+            "evidence": "partial",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              2,
+              2,
+              1,
+              4,
+              2,
+              3,
+              3,
+              1
+            ],
+            "chunk_chars": 3444,
+            "quote_ranks": [
+              8,
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              29,
+              32,
+              24
+            ],
+            "chunk_chars": 1477,
+            "quote_ranks": [
+              null,
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              29,
+              32,
+              24,
+              56,
+              42
+            ],
+            "chunk_chars": 2382,
+            "quote_ranks": [
+              null,
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              29,
+              32,
+              24,
+              56,
+              42,
+              4,
+              37,
+              2
+            ],
+            "chunk_chars": 3747,
+            "quote_ranks": [
+              null,
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              2,
+              1,
+              29
+            ],
+            "chunk_chars": 1397,
+            "quote_ranks": [
+              null,
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              2,
+              1,
+              29,
+              2,
+              4
+            ],
+            "chunk_chars": 2318,
+            "quote_ranks": [
+              null,
+              4
+            ],
+            "evidence": "partial",
+            "first_evidence_rank": 4,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              2,
+              1,
+              29,
+              2,
+              4,
+              1,
+              56,
+              32
+            ],
+            "chunk_chars": 3717,
+            "quote_ranks": [
+              6,
+              4
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 4,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              2,
+              29,
+              2
+            ],
+            "chunk_chars": 1365,
+            "quote_ranks": [
+              null,
+              1
+            ],
+            "evidence": "partial",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              2,
+              29,
+              2,
+              32,
+              1
+            ],
+            "chunk_chars": 2352,
+            "quote_ranks": [
+              null,
+              1
+            ],
+            "evidence": "partial",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              2,
+              29,
+              2,
+              32,
+              1,
+              24,
+              4,
+              56
+            ],
+            "chunk_chars": 3759,
+            "quote_ranks": [
+              null,
+              1
+            ],
+            "evidence": "partial",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "category": "doc_prose",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              66,
+              5,
+              56
+            ],
+            "chunk_chars": 1228,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              66,
+              5,
+              56,
+              1,
+              62
+            ],
+            "chunk_chars": 2076,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              66,
+              5,
+              56,
+              1,
+              62,
+              37,
+              1,
+              32
+            ],
+            "chunk_chars": 3456,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              58,
+              66,
+              58
+            ],
+            "chunk_chars": 1431,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              58,
+              66,
+              58,
+              61,
+              66
+            ],
+            "chunk_chars": 2382,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              58,
+              66,
+              58,
+              61,
+              66,
+              62,
+              50,
+              13
+            ],
+            "chunk_chars": 3667,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              43,
+              32,
+              37
+            ],
+            "chunk_chars": 1437,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              43,
+              32,
+              37,
+              62,
+              28
+            ],
+            "chunk_chars": 2278,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              43,
+              32,
+              37,
+              62,
+              28,
+              1,
+              61,
+              4
+            ],
+            "chunk_chars": 3701,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              66,
+              58,
+              5
+            ],
+            "chunk_chars": 1304,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              66,
+              58,
+              5,
+              66,
+              56
+            ],
+            "chunk_chars": 2172,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              66,
+              58,
+              5,
+              66,
+              56,
+              58,
+              1,
+              61
+            ],
+            "chunk_chars": 3571,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        }
+      }
+    },
+    {
+      "id": "P05",
+      "category": "doc_prose",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              62,
+              10,
+              64
+            ],
+            "chunk_chars": 1436,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              62,
+              10,
+              64,
+              13,
+              62
+            ],
+            "chunk_chars": 2425,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              62,
+              10,
+              64,
+              13,
+              62,
+              62,
+              13,
+              42
+            ],
+            "chunk_chars": 3671,
+            "quote_ranks": [
+              7
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 7,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              63,
+              14,
+              62
+            ],
+            "chunk_chars": 1142,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              63,
+              14,
+              62,
+              13,
+              29
+            ],
+            "chunk_chars": 2115,
+            "quote_ranks": [
+              4
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 4,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              63,
+              14,
+              62,
+              13,
+              29,
+              62,
+              64,
+              7
+            ],
+            "chunk_chars": 3558,
+            "quote_ranks": [
+              4
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 4,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              62,
+              62,
+              64
+            ],
+            "chunk_chars": 1265,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              62,
+              62,
+              64,
+              13,
+              63
+            ],
+            "chunk_chars": 2115,
+            "quote_ranks": [
+              4
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 4,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              62,
+              62,
+              64,
+              13,
+              63,
+              14,
+              42,
+              62
+            ],
+            "chunk_chars": 3522,
+            "quote_ranks": [
+              4
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 4,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              62,
+              63,
+              10
+            ],
+            "chunk_chars": 1298,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              62,
+              63,
+              10,
+              14,
+              64
+            ],
+            "chunk_chars": 2263,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              62,
+              63,
+              10,
+              14,
+              64,
+              62,
+              13,
+              13
+            ],
+            "chunk_chars": 3559,
+            "quote_ranks": [
+              8
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 8,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "P06",
+      "category": "doc_prose",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              30,
+              32,
+              29
+            ],
+            "chunk_chars": 1354,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              30,
+              32,
+              29,
+              32,
+              62
+            ],
+            "chunk_chars": 2300,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              30,
+              32,
+              29,
+              32,
+              62,
+              6,
+              46,
+              43
+            ],
+            "chunk_chars": 3632,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              7,
+              37,
+              61
+            ],
+            "chunk_chars": 1425,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              7,
+              37,
+              61,
+              6,
+              61
+            ],
+            "chunk_chars": 2375,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              7,
+              37,
+              61,
+              6,
+              61,
+              32,
+              6,
+              12
+            ],
+            "chunk_chars": 3803,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              32,
+              30,
+              6
+            ],
+            "chunk_chars": 1409,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              32,
+              30,
+              6,
+              6,
+              29
+            ],
+            "chunk_chars": 2290,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              32,
+              30,
+              6,
+              6,
+              29,
+              7,
+              37,
+              5
+            ],
+            "chunk_chars": 3536,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              30,
+              7,
+              32
+            ],
+            "chunk_chars": 1361,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              30,
+              7,
+              32,
+              37,
+              29
+            ],
+            "chunk_chars": 2289,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              30,
+              7,
+              32,
+              37,
+              29,
+              61,
+              32,
+              6
+            ],
+            "chunk_chars": 3730,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "P07",
+      "category": "doc_prose",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              11,
+              14,
+              45
+            ],
+            "chunk_chars": 1329,
+            "quote_ranks": [
+              1,
+              null
+            ],
+            "evidence": "partial",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              11,
+              14,
+              45,
+              1,
+              65
+            ],
+            "chunk_chars": 2227,
+            "quote_ranks": [
+              1,
+              null
+            ],
+            "evidence": "partial",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              11,
+              14,
+              45,
+              1,
+              65,
+              32,
+              10,
+              11
+            ],
+            "chunk_chars": 3622,
+            "quote_ranks": [
+              1,
+              null
+            ],
+            "evidence": "partial",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              65,
+              11,
+              10
+            ],
+            "chunk_chars": 1302,
+            "quote_ranks": [
+              null,
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              65,
+              11,
+              10,
+              43,
+              5
+            ],
+            "chunk_chars": 2032,
+            "quote_ranks": [
+              null,
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              65,
+              11,
+              10,
+              43,
+              5,
+              4,
+              45,
+              69
+            ],
+            "chunk_chars": 3397,
+            "quote_ranks": [
+              null,
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              65,
+              11,
+              43
+            ],
+            "chunk_chars": 1259,
+            "quote_ranks": [
+              2,
+              null
+            ],
+            "evidence": "partial",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              65,
+              11,
+              43,
+              10,
+              1
+            ],
+            "chunk_chars": 2186,
+            "quote_ranks": [
+              2,
+              null
+            ],
+            "evidence": "partial",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              65,
+              11,
+              43,
+              10,
+              1,
+              12,
+              14,
+              43
+            ],
+            "chunk_chars": 3528,
+            "quote_ranks": [
+              2,
+              6
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              11,
+              65,
+              14
+            ],
+            "chunk_chars": 1312,
+            "quote_ranks": [
+              1,
+              null
+            ],
+            "evidence": "partial",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              11,
+              65,
+              14,
+              11,
+              45
+            ],
+            "chunk_chars": 2189,
+            "quote_ranks": [
+              1,
+              null
+            ],
+            "evidence": "partial",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              11,
+              65,
+              14,
+              11,
+              45,
+              10,
+              1,
+              43
+            ],
+            "chunk_chars": 3535,
+            "quote_ranks": [
+              1,
+              null
+            ],
+            "evidence": "partial",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "P08",
+      "category": "doc_prose",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              43,
+              42,
+              45
+            ],
+            "chunk_chars": 1391,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              43,
+              42,
+              45,
+              41,
+              62
+            ],
+            "chunk_chars": 2312,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              43,
+              42,
+              45,
+              41,
+              62,
+              43,
+              44,
+              42
+            ],
+            "chunk_chars": 3736,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              41,
+              25,
+              1
+            ],
+            "chunk_chars": 1325,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              41,
+              25,
+              1,
+              44,
+              13
+            ],
+            "chunk_chars": 2301,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              41,
+              25,
+              1,
+              44,
+              13,
+              29,
+              14,
+              42
+            ],
+            "chunk_chars": 3745,
+            "quote_ranks": [
+              8
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 8,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              42,
+              44,
+              62
+            ],
+            "chunk_chars": 1424,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              42,
+              44,
+              62,
+              14,
+              43
+            ],
+            "chunk_chars": 2351,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              42,
+              44,
+              62,
+              14,
+              43,
+              2,
+              13,
+              41
+            ],
+            "chunk_chars": 3773,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              43,
+              41,
+              42
+            ],
+            "chunk_chars": 1405,
+            "quote_ranks": [
+              3
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 3,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              43,
+              41,
+              42,
+              25,
+              45
+            ],
+            "chunk_chars": 2316,
+            "quote_ranks": [
+              3
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 3,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              43,
+              41,
+              42,
+              25,
+              45,
+              1,
+              41,
+              44
+            ],
+            "chunk_chars": 3669,
+            "quote_ranks": [
+              3
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 3,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "P09",
+      "category": "doc_prose",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              55,
+              55,
+              43
+            ],
+            "chunk_chars": 1405,
+            "quote_ranks": [
+              3
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 3,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              55,
+              55,
+              43,
+              56,
+              55
+            ],
+            "chunk_chars": 2233,
+            "quote_ranks": [
+              3
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 3,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              55,
+              55,
+              43,
+              56,
+              55,
+              56,
+              55,
+              50
+            ],
+            "chunk_chars": 3408,
+            "quote_ranks": [
+              3
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 3,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              55,
+              52,
+              55
+            ],
+            "chunk_chars": 1260,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              55,
+              52,
+              55,
+              55,
+              56
+            ],
+            "chunk_chars": 2192,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              55,
+              52,
+              55,
+              55,
+              56,
+              55,
+              29,
+              61
+            ],
+            "chunk_chars": 3426,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              55,
+              55,
+              55
+            ],
+            "chunk_chars": 1224,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              55,
+              55,
+              55,
+              55,
+              56
+            ],
+            "chunk_chars": 2111,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              55,
+              55,
+              55,
+              55,
+              56,
+              56,
+              43,
+              50
+            ],
+            "chunk_chars": 3413,
+            "quote_ranks": [
+              7
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 7,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              55,
+              55,
+              55
+            ],
+            "chunk_chars": 1224,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              55,
+              55,
+              55,
+              52,
+              43
+            ],
+            "chunk_chars": 2167,
+            "quote_ranks": [
+              5
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 5,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              55,
+              55,
+              55,
+              52,
+              43,
+              56,
+              55,
+              56
+            ],
+            "chunk_chars": 3475,
+            "quote_ranks": [
+              5
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 5,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "P10",
+      "category": "doc_prose",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              45,
+              43,
+              45
+            ],
+            "chunk_chars": 1335,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              45,
+              43,
+              45,
+              41,
+              61
+            ],
+            "chunk_chars": 2286,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              45,
+              43,
+              45,
+              41,
+              61,
+              62,
+              11,
+              44
+            ],
+            "chunk_chars": 3592,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              8,
+              48,
+              84
+            ],
+            "chunk_chars": 1054,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              8,
+              48,
+              84,
+              59,
+              84
+            ],
+            "chunk_chars": 2035,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              8,
+              48,
+              84,
+              59,
+              84,
+              43,
+              25,
+              45
+            ],
+            "chunk_chars": 3440,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              45,
+              59,
+              8
+            ],
+            "chunk_chars": 1082,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              45,
+              59,
+              8,
+              50,
+              1
+            ],
+            "chunk_chars": 1937,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              45,
+              59,
+              8,
+              50,
+              1,
+              44,
+              14,
+              44
+            ],
+            "chunk_chars": 3327,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              45,
+              8,
+              43
+            ],
+            "chunk_chars": 1006,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              45,
+              8,
+              43,
+              48,
+              45
+            ],
+            "chunk_chars": 1932,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              45,
+              8,
+              43,
+              48,
+              45,
+              84,
+              41,
+              59
+            ],
+            "chunk_chars": 3352,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        }
+      }
+    },
+    {
+      "id": "P11",
+      "category": "doc_prose",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              7,
+              1,
+              29
+            ],
+            "chunk_chars": 1290,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              7,
+              1,
+              29,
+              8,
+              33
+            ],
+            "chunk_chars": 1811,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              7,
+              1,
+              29,
+              8,
+              33,
+              8,
+              1,
+              12
+            ],
+            "chunk_chars": 3175,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              7,
+              1,
+              8
+            ],
+            "chunk_chars": 1316,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              7,
+              1,
+              8,
+              33,
+              29
+            ],
+            "chunk_chars": 1811,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              7,
+              1,
+              8,
+              33,
+              29,
+              29,
+              8,
+              14
+            ],
+            "chunk_chars": 3257,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              7,
+              1,
+              8
+            ],
+            "chunk_chars": 1316,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              7,
+              1,
+              8,
+              29,
+              33
+            ],
+            "chunk_chars": 1811,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              7,
+              1,
+              8,
+              29,
+              33,
+              8,
+              29,
+              1
+            ],
+            "chunk_chars": 3241,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              7,
+              1,
+              29
+            ],
+            "chunk_chars": 1290,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              7,
+              1,
+              29,
+              8,
+              33
+            ],
+            "chunk_chars": 1811,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              7,
+              1,
+              29,
+              8,
+              33,
+              8,
+              29,
+              1
+            ],
+            "chunk_chars": 3241,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "P12",
+      "category": "doc_prose",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              4,
+              2,
+              2
+            ],
+            "chunk_chars": 1367,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              4,
+              2,
+              2,
+              3,
+              20
+            ],
+            "chunk_chars": 2073,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              4,
+              2,
+              2,
+              3,
+              20,
+              3,
+              1,
+              4
+            ],
+            "chunk_chars": 3490,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              4,
+              4,
+              20
+            ],
+            "chunk_chars": 1429,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              4,
+              4,
+              20,
+              20,
+              2
+            ],
+            "chunk_chars": 2014,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              4,
+              4,
+              20,
+              20,
+              2,
+              66,
+              56,
+              14
+            ],
+            "chunk_chars": 3409,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              4,
+              2,
+              20
+            ],
+            "chunk_chars": 1435,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              4,
+              2,
+              20,
+              4,
+              2
+            ],
+            "chunk_chars": 2308,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              4,
+              2,
+              20,
+              4,
+              2,
+              14,
+              14,
+              3
+            ],
+            "chunk_chars": 3408,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              4,
+              4,
+              2
+            ],
+            "chunk_chars": 1406,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              4,
+              4,
+              2,
+              2,
+              20
+            ],
+            "chunk_chars": 2308,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              4,
+              4,
+              2,
+              2,
+              20,
+              3,
+              20,
+              3
+            ],
+            "chunk_chars": 3119,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "P13",
+      "category": "doc_prose",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              10,
+              10,
+              10
+            ],
+            "chunk_chars": 1441,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              10,
+              10,
+              10,
+              22,
+              65
+            ],
+            "chunk_chars": 1954,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              10,
+              10,
+              10,
+              22,
+              65,
+              65,
+              7,
+              10
+            ],
+            "chunk_chars": 3352,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              10,
+              64,
+              7
+            ],
+            "chunk_chars": 1480,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              10,
+              64,
+              7,
+              10,
+              43
+            ],
+            "chunk_chars": 2391,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              10,
+              64,
+              7,
+              10,
+              43,
+              41,
+              58,
+              58
+            ],
+            "chunk_chars": 3828,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              10,
+              7,
+              10
+            ],
+            "chunk_chars": 1469,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              10,
+              7,
+              10,
+              10,
+              65
+            ],
+            "chunk_chars": 2374,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              10,
+              7,
+              10,
+              10,
+              65,
+              10,
+              10,
+              22
+            ],
+            "chunk_chars": 3693,
+            "quote_ranks": [
+              6
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 6,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              10,
+              10,
+              64
+            ],
+            "chunk_chars": 1452,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              10,
+              10,
+              64,
+              10,
+              7
+            ],
+            "chunk_chars": 2431,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              10,
+              10,
+              64,
+              10,
+              7,
+              22,
+              10,
+              65
+            ],
+            "chunk_chars": 3436,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "T01",
+      "category": "doc_table",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              5,
+              6,
+              6
+            ],
+            "chunk_chars": 1164,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              5,
+              6,
+              6,
+              1,
+              30
+            ],
+            "chunk_chars": 2078,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              5,
+              6,
+              6,
+              1,
+              30,
+              28,
+              5,
+              30
+            ],
+            "chunk_chars": 3475,
+            "quote_ranks": [
+              7
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 7,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              30,
+              1,
+              5
+            ],
+            "chunk_chars": 1188,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              30,
+              1,
+              5,
+              6,
+              25
+            ],
+            "chunk_chars": 2129,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              30,
+              1,
+              5,
+              6,
+              25,
+              1,
+              35,
+              4
+            ],
+            "chunk_chars": 3530,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              5,
+              1,
+              6
+            ],
+            "chunk_chars": 1215,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              5,
+              1,
+              6,
+              1,
+              30
+            ],
+            "chunk_chars": 2107,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              5,
+              1,
+              6,
+              1,
+              30,
+              30,
+              6,
+              6
+            ],
+            "chunk_chars": 3388,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              5,
+              30,
+              6
+            ],
+            "chunk_chars": 1137,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              5,
+              30,
+              6,
+              1,
+              6
+            ],
+            "chunk_chars": 2041,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              5,
+              30,
+              6,
+              1,
+              6,
+              30,
+              25,
+              28
+            ],
+            "chunk_chars": 3439,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "T02",
+      "category": "doc_table",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              5,
+              6,
+              5
+            ],
+            "chunk_chars": 1251,
+            "quote_ranks": [
+              3
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 3,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              5,
+              6,
+              5,
+              1,
+              30
+            ],
+            "chunk_chars": 2165,
+            "quote_ranks": [
+              3
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 3,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              5,
+              6,
+              5,
+              1,
+              30,
+              65,
+              24,
+              7
+            ],
+            "chunk_chars": 3252,
+            "quote_ranks": [
+              3
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 3,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              5,
+              65,
+              11
+            ],
+            "chunk_chars": 1352,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              5,
+              65,
+              11,
+              6,
+              65
+            ],
+            "chunk_chars": 1901,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              5,
+              65,
+              11,
+              6,
+              65,
+              10,
+              10,
+              13
+            ],
+            "chunk_chars": 2954,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              5,
+              6,
+              65
+            ],
+            "chunk_chars": 1041,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              5,
+              6,
+              65,
+              10,
+              1
+            ],
+            "chunk_chars": 1962,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              5,
+              6,
+              65,
+              10,
+              1,
+              10,
+              10,
+              65
+            ],
+            "chunk_chars": 3307,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              5,
+              5,
+              6
+            ],
+            "chunk_chars": 1251,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              5,
+              5,
+              6,
+              65,
+              11
+            ],
+            "chunk_chars": 2111,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              5,
+              5,
+              6,
+              65,
+              11,
+              1,
+              30,
+              65
+            ],
+            "chunk_chars": 3126,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "T03",
+      "category": "doc_table",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              5,
+              65,
+              32
+            ],
+            "chunk_chars": 869,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              5,
+              65,
+              32,
+              25,
+              30
+            ],
+            "chunk_chars": 1749,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              5,
+              65,
+              32,
+              25,
+              30,
+              54,
+              3,
+              7
+            ],
+            "chunk_chars": 2923,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              25,
+              25,
+              68
+            ],
+            "chunk_chars": 1013,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              25,
+              25,
+              68,
+              61,
+              30
+            ],
+            "chunk_chars": 1945,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              25,
+              25,
+              68,
+              61,
+              30,
+              5,
+              30,
+              6
+            ],
+            "chunk_chars": 3311,
+            "quote_ranks": [
+              6
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 6,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              25,
+              25,
+              3
+            ],
+            "chunk_chars": 1067,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              25,
+              25,
+              3,
+              10,
+              44
+            ],
+            "chunk_chars": 1994,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              25,
+              25,
+              3,
+              10,
+              44,
+              3,
+              65,
+              5
+            ],
+            "chunk_chars": 2873,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              5,
+              25,
+              65
+            ],
+            "chunk_chars": 834,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              5,
+              25,
+              65,
+              25,
+              32
+            ],
+            "chunk_chars": 1715,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              5,
+              25,
+              65,
+              25,
+              32,
+              68,
+              61,
+              30
+            ],
+            "chunk_chars": 2830,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "category": "doc_table",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              65,
+              5,
+              10
+            ],
+            "chunk_chars": 877,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              65,
+              5,
+              10,
+              10,
+              11
+            ],
+            "chunk_chars": 1746,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              65,
+              5,
+              10,
+              10,
+              11,
+              32,
+              6,
+              7
+            ],
+            "chunk_chars": 3147,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              6,
+              63,
+              30
+            ],
+            "chunk_chars": 1279,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              6,
+              63,
+              30,
+              28,
+              31
+            ],
+            "chunk_chars": 2206,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              6,
+              63,
+              30,
+              28,
+              31,
+              31,
+              14,
+              65
+            ],
+            "chunk_chars": 3577,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              10,
+              65,
+              10
+            ],
+            "chunk_chars": 1008,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              10,
+              65,
+              10,
+              6,
+              10
+            ],
+            "chunk_chars": 1946,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              10,
+              65,
+              10,
+              6,
+              10,
+              6,
+              11,
+              63
+            ],
+            "chunk_chars": 3137,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              65,
+              6,
+              5
+            ],
+            "chunk_chars": 890,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              65,
+              6,
+              5,
+              63,
+              10
+            ],
+            "chunk_chars": 1714,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              65,
+              6,
+              5,
+              63,
+              10,
+              30,
+              10,
+              28
+            ],
+            "chunk_chars": 3063,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "T05",
+      "category": "doc_table",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              7,
+              1,
+              65
+            ],
+            "chunk_chars": 1033,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              7,
+              1,
+              65,
+              8,
+              12
+            ],
+            "chunk_chars": 1941,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              7,
+              1,
+              65,
+              8,
+              12,
+              1,
+              32,
+              7
+            ],
+            "chunk_chars": 3286,
+            "quote_ranks": [
+              8
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 8,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              1,
+              7,
+              29
+            ],
+            "chunk_chars": 1371,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              1,
+              7,
+              29,
+              7,
+              8
+            ],
+            "chunk_chars": 2352,
+            "quote_ranks": [
+              4
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 4,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              1,
+              7,
+              29,
+              7,
+              8,
+              39,
+              2,
+              6
+            ],
+            "chunk_chars": 3483,
+            "quote_ranks": [
+              4
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 4,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              7,
+              1,
+              8
+            ],
+            "chunk_chars": 1425,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              7,
+              1,
+              8,
+              7,
+              65
+            ],
+            "chunk_chars": 2014,
+            "quote_ranks": [
+              4
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 4,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              7,
+              1,
+              8,
+              7,
+              65,
+              1,
+              29,
+              7
+            ],
+            "chunk_chars": 3324,
+            "quote_ranks": [
+              4
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 4,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              7,
+              1,
+              65
+            ],
+            "chunk_chars": 1033,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              7,
+              1,
+              65,
+              29,
+              8
+            ],
+            "chunk_chars": 1965,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              7,
+              1,
+              65,
+              29,
+              8,
+              7,
+              12,
+              1
+            ],
+            "chunk_chars": 3268,
+            "quote_ranks": [
+              6
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 6,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "T06",
+      "category": "doc_table",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              4,
+              3,
+              32
+            ],
+            "chunk_chars": 1173,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              4,
+              3,
+              32,
+              2,
+              44
+            ],
+            "chunk_chars": 2120,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              4,
+              3,
+              32,
+              2,
+              44,
+              5,
+              30,
+              10
+            ],
+            "chunk_chars": 3331,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              4,
+              4,
+              3
+            ],
+            "chunk_chars": 1414,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              4,
+              4,
+              3,
+              21,
+              7
+            ],
+            "chunk_chars": 2268,
+            "quote_ranks": [
+              5
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 5,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              4,
+              4,
+              3,
+              21,
+              7,
+              3,
+              29,
+              62
+            ],
+            "chunk_chars": 3428,
+            "quote_ranks": [
+              5
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 5,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              4,
+              3,
+              4
+            ],
+            "chunk_chars": 1168,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              4,
+              3,
+              4,
+              44,
+              30
+            ],
+            "chunk_chars": 2111,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              4,
+              3,
+              4,
+              44,
+              30,
+              32,
+              2,
+              7
+            ],
+            "chunk_chars": 3553,
+            "quote_ranks": [
+              8
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 8,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              4,
+              3,
+              4
+            ],
+            "chunk_chars": 1168,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              4,
+              3,
+              4,
+              32,
+              3
+            ],
+            "chunk_chars": 2128,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              4,
+              3,
+              4,
+              32,
+              3,
+              2,
+              21,
+              44
+            ],
+            "chunk_chars": 3442,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "T07",
+      "category": "doc_table",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              32,
+              3,
+              32
+            ],
+            "chunk_chars": 1171,
+            "quote_ranks": [
+              3
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 3,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              32,
+              3,
+              32,
+              2,
+              30
+            ],
+            "chunk_chars": 2091,
+            "quote_ranks": [
+              3
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 3,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              32,
+              3,
+              32,
+              2,
+              30,
+              4,
+              46,
+              25
+            ],
+            "chunk_chars": 3344,
+            "quote_ranks": [
+              3
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 3,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              4,
+              4,
+              4
+            ],
+            "chunk_chars": 1446,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              4,
+              4,
+              4,
+              69,
+              3
+            ],
+            "chunk_chars": 2164,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              4,
+              4,
+              4,
+              69,
+              3,
+              32,
+              7,
+              61
+            ],
+            "chunk_chars": 3565,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              32,
+              4,
+              3
+            ],
+            "chunk_chars": 1173,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              32,
+              4,
+              3,
+              2,
+              32
+            ],
+            "chunk_chars": 2092,
+            "quote_ranks": [
+              5
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 5,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              32,
+              4,
+              3,
+              2,
+              32,
+              4,
+              10,
+              6
+            ],
+            "chunk_chars": 3525,
+            "quote_ranks": [
+              5
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 5,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              32,
+              4,
+              3
+            ],
+            "chunk_chars": 1173,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              32,
+              4,
+              3,
+              4,
+              32
+            ],
+            "chunk_chars": 2118,
+            "quote_ranks": [
+              5
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 5,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              32,
+              4,
+              3,
+              4,
+              32,
+              4,
+              2,
+              69
+            ],
+            "chunk_chars": 3576,
+            "quote_ranks": [
+              5
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 5,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "T08",
+      "category": "doc_table",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              62,
+              13,
+              64
+            ],
+            "chunk_chars": 958,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              62,
+              13,
+              64,
+              50,
+              42
+            ],
+            "chunk_chars": 1824,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              62,
+              13,
+              64,
+              50,
+              42,
+              62,
+              47,
+              47
+            ],
+            "chunk_chars": 3187,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              13,
+              62,
+              46
+            ],
+            "chunk_chars": 913,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              13,
+              62,
+              46,
+              11,
+              37
+            ],
+            "chunk_chars": 1521,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              13,
+              62,
+              46,
+              11,
+              37,
+              10,
+              63,
+              50
+            ],
+            "chunk_chars": 2838,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              62,
+              13,
+              50
+            ],
+            "chunk_chars": 887,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              62,
+              13,
+              50,
+              65,
+              64
+            ],
+            "chunk_chars": 1797,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              62,
+              13,
+              50,
+              65,
+              64,
+              13,
+              11,
+              62
+            ],
+            "chunk_chars": 3168,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              62,
+              13,
+              64
+            ],
+            "chunk_chars": 958,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              62,
+              13,
+              64,
+              46,
+              50
+            ],
+            "chunk_chars": 1836,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              62,
+              13,
+              64,
+              46,
+              50,
+              11,
+              42,
+              37
+            ],
+            "chunk_chars": 2884,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "U01",
+      "category": "doc_undisclosed",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              65,
+              2,
+              32
+            ],
+            "chunk_chars": 1020,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              65,
+              2,
+              32,
+              14,
+              3
+            ],
+            "chunk_chars": 1648,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              65,
+              2,
+              32,
+              14,
+              3,
+              1,
+              10,
+              3
+            ],
+            "chunk_chars": 3108,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              39,
+              54,
+              50
+            ],
+            "chunk_chars": 1176,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              39,
+              54,
+              50,
+              44,
+              45
+            ],
+            "chunk_chars": 2147,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              39,
+              54,
+              50,
+              44,
+              45,
+              13,
+              7,
+              41
+            ],
+            "chunk_chars": 3614,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              39,
+              44,
+              1
+            ],
+            "chunk_chars": 1175,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              39,
+              44,
+              1,
+              3,
+              14
+            ],
+            "chunk_chars": 1868,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              39,
+              44,
+              1,
+              3,
+              14,
+              3,
+              10,
+              41
+            ],
+            "chunk_chars": 3327,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              65,
+              39,
+              2
+            ],
+            "chunk_chars": 819,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              65,
+              39,
+              2,
+              54,
+              32
+            ],
+            "chunk_chars": 1775,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              65,
+              39,
+              2,
+              54,
+              32,
+              50,
+              14,
+              44
+            ],
+            "chunk_chars": 3088,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "U02",
+      "category": "doc_undisclosed",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              1,
+              2,
+              3
+            ],
+            "chunk_chars": 1132,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              1,
+              2,
+              3,
+              65,
+              43
+            ],
+            "chunk_chars": 1652,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              1,
+              2,
+              3,
+              65,
+              43,
+              2,
+              32,
+              10
+            ],
+            "chunk_chars": 3070,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              13,
+              61,
+              4
+            ],
+            "chunk_chars": 1444,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              13,
+              61,
+              4,
+              55,
+              58
+            ],
+            "chunk_chars": 2127,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              13,
+              61,
+              4,
+              55,
+              58,
+              72,
+              46,
+              46
+            ],
+            "chunk_chars": 3409,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              3,
+              3,
+              10
+            ],
+            "chunk_chars": 1130,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              3,
+              3,
+              10,
+              65,
+              44
+            ],
+            "chunk_chars": 1716,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              3,
+              3,
+              10,
+              65,
+              44,
+              42,
+              1,
+              29
+            ],
+            "chunk_chars": 3122,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              1,
+              13,
+              2
+            ],
+            "chunk_chars": 1401,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              1,
+              13,
+              2,
+              61,
+              3
+            ],
+            "chunk_chars": 2112,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              1,
+              13,
+              2,
+              61,
+              3,
+              4,
+              65,
+              55
+            ],
+            "chunk_chars": 2951,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "U03",
+      "category": "doc_undisclosed",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              65,
+              2,
+              1
+            ],
+            "chunk_chars": 1012,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              65,
+              2,
+              1,
+              1,
+              14
+            ],
+            "chunk_chars": 1853,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              65,
+              2,
+              1,
+              1,
+              14,
+              10,
+              2,
+              58
+            ],
+            "chunk_chars": 3264,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              29,
+              59,
+              55
+            ],
+            "chunk_chars": 1388,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              29,
+              59,
+              55,
+              1,
+              2
+            ],
+            "chunk_chars": 2239,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              29,
+              59,
+              55,
+              1,
+              2,
+              2,
+              54,
+              66
+            ],
+            "chunk_chars": 3560,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              2,
+              29,
+              1
+            ],
+            "chunk_chars": 1344,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              2,
+              29,
+              1,
+              2,
+              1
+            ],
+            "chunk_chars": 2188,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              2,
+              29,
+              1,
+              2,
+              1,
+              65,
+              3,
+              3
+            ],
+            "chunk_chars": 2977,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              65,
+              29,
+              2
+            ],
+            "chunk_chars": 1004,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              65,
+              29,
+              2,
+              59,
+              1
+            ],
+            "chunk_chars": 1993,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              65,
+              29,
+              2,
+              59,
+              1,
+              55,
+              1,
+              1
+            ],
+            "chunk_chars": 3275,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "U04",
+      "category": "doc_undisclosed",
+      "needs": "doc",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              17,
+              22,
+              1
+            ],
+            "chunk_chars": 1315,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              17,
+              22,
+              1,
+              7,
+              29
+            ],
+            "chunk_chars": 2294,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              17,
+              22,
+              1,
+              7,
+              29,
+              64,
+              37,
+              46
+            ],
+            "chunk_chars": 3748,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              53,
+              24,
+              61
+            ],
+            "chunk_chars": 1411,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              53,
+              24,
+              61,
+              17,
+              22
+            ],
+            "chunk_chars": 2292,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              53,
+              24,
+              61,
+              17,
+              22,
+              32,
+              58,
+              29
+            ],
+            "chunk_chars": 3735,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              17,
+              22,
+              29
+            ],
+            "chunk_chars": 1367,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              17,
+              22,
+              29,
+              7,
+              1
+            ],
+            "chunk_chars": 2294,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              17,
+              22,
+              29,
+              7,
+              1,
+              3,
+              43,
+              61
+            ],
+            "chunk_chars": 3417,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              17,
+              53,
+              22
+            ],
+            "chunk_chars": 1378,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              17,
+              53,
+              22,
+              24,
+              1
+            ],
+            "chunk_chars": 2255,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              17,
+              53,
+              22,
+              24,
+              1,
+              61,
+              7,
+              29
+            ],
+            "chunk_chars": 3705,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        }
+      }
+    },
+    {
+      "id": "M01",
+      "category": "mixed",
+      "needs": "both",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              5,
+              1,
+              6
+            ],
+            "chunk_chars": 1172,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              5,
+              1,
+              6,
+              6,
+              28
+            ],
+            "chunk_chars": 2067,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              5,
+              1,
+              6,
+              6,
+              28,
+              6,
+              5,
+              30
+            ],
+            "chunk_chars": 3435,
+            "quote_ranks": [
+              7
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 7,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              1,
+              1,
+              6
+            ],
+            "chunk_chars": 1308,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              1,
+              1,
+              6,
+              5,
+              6
+            ],
+            "chunk_chars": 2067,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              1,
+              1,
+              6,
+              5,
+              6,
+              30,
+              25,
+              1
+            ],
+            "chunk_chars": 3438,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              1,
+              5,
+              6
+            ],
+            "chunk_chars": 1185,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              1,
+              5,
+              6,
+              6,
+              1
+            ],
+            "chunk_chars": 2067,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              1,
+              5,
+              6,
+              6,
+              1,
+              6,
+              30,
+              1
+            ],
+            "chunk_chars": 3350,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              5,
+              1,
+              1
+            ],
+            "chunk_chars": 1201,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              5,
+              1,
+              1,
+              6,
+              6
+            ],
+            "chunk_chars": 2024,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              5,
+              1,
+              1,
+              6,
+              6,
+              6,
+              28,
+              30
+            ],
+            "chunk_chars": 3377,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "M02",
+      "category": "mixed",
+      "needs": "both",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              10,
+              65,
+              62
+            ],
+            "chunk_chars": 1040,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              10,
+              65,
+              62,
+              10,
+              32
+            ],
+            "chunk_chars": 1996,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              10,
+              65,
+              62,
+              10,
+              32,
+              66,
+              14,
+              11
+            ],
+            "chunk_chars": 3326,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              98,
+              8,
+              38
+            ],
+            "chunk_chars": 387,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              98,
+              8,
+              38,
+              60,
+              64
+            ],
+            "chunk_chars": 1322,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              98,
+              8,
+              38,
+              60,
+              64,
+              32,
+              74,
+              29
+            ],
+            "chunk_chars": 2717,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              3,
+              66,
+              32
+            ],
+            "chunk_chars": 1210,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              3,
+              66,
+              32,
+              29,
+              62
+            ],
+            "chunk_chars": 2149,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              3,
+              66,
+              32,
+              29,
+              62,
+              32,
+              10,
+              64
+            ],
+            "chunk_chars": 3593,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              10,
+              98,
+              65
+            ],
+            "chunk_chars": 668,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              10,
+              98,
+              65,
+              8,
+              62
+            ],
+            "chunk_chars": 1222,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              10,
+              98,
+              65,
+              8,
+              62,
+              38,
+              10,
+              60
+            ],
+            "chunk_chars": 2364,
+            "quote_ranks": [
+              1
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 1,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "M03",
+      "category": "mixed",
+      "needs": "both",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              56,
+              43,
+              55
+            ],
+            "chunk_chars": 1328,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              56,
+              43,
+              55,
+              50,
+              42
+            ],
+            "chunk_chars": 2214,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              56,
+              43,
+              55,
+              50,
+              42,
+              47,
+              1,
+              2
+            ],
+            "chunk_chars": 3498,
+            "quote_ranks": [
+              2
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 2,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              48,
+              55,
+              51
+            ],
+            "chunk_chars": 1252,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              48,
+              55,
+              51,
+              30,
+              58
+            ],
+            "chunk_chars": 2197,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              48,
+              55,
+              51,
+              30,
+              58,
+              87,
+              56,
+              50
+            ],
+            "chunk_chars": 3511,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              56,
+              50,
+              30
+            ],
+            "chunk_chars": 1300,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              56,
+              50,
+              30,
+              45,
+              22
+            ],
+            "chunk_chars": 2142,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              56,
+              50,
+              30,
+              45,
+              22,
+              4,
+              1,
+              52
+            ],
+            "chunk_chars": 3623,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              56,
+              48,
+              43
+            ],
+            "chunk_chars": 1366,
+            "quote_ranks": [
+              3
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 3,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              56,
+              48,
+              43,
+              55,
+              55
+            ],
+            "chunk_chars": 2092,
+            "quote_ranks": [
+              3
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 3,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              56,
+              48,
+              43,
+              55,
+              55,
+              51,
+              50,
+              30
+            ],
+            "chunk_chars": 3459,
+            "quote_ranks": [
+              3
+            ],
+            "evidence": "sufficient",
+            "first_evidence_rank": 3,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "M04",
+      "category": "mixed",
+      "needs": "both",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              3,
+              4,
+              32
+            ],
+            "chunk_chars": 1173,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              3,
+              4,
+              32,
+              1,
+              10
+            ],
+            "chunk_chars": 2035,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              3,
+              4,
+              32,
+              1,
+              10,
+              2,
+              7,
+              2
+            ],
+            "chunk_chars": 3423,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              4,
+              37,
+              3
+            ],
+            "chunk_chars": 1141,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              4,
+              37,
+              3,
+              91,
+              51
+            ],
+            "chunk_chars": 2011,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "8": {
+            "pages": [
+              4,
+              37,
+              3,
+              91,
+              51,
+              50,
+              43,
+              2
+            ],
+            "chunk_chars": 3333,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              4,
+              3,
+              32
+            ],
+            "chunk_chars": 1173,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              4,
+              3,
+              32,
+              2,
+              2
+            ],
+            "chunk_chars": 2073,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              4,
+              3,
+              32,
+              2,
+              2,
+              22,
+              43,
+              32
+            ],
+            "chunk_chars": 3361,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              3,
+              4,
+              37
+            ],
+            "chunk_chars": 1141,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              3,
+              4,
+              37,
+              32,
+              1
+            ],
+            "chunk_chars": 2054,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              3,
+              4,
+              37,
+              32,
+              1,
+              91,
+              10,
+              51
+            ],
+            "chunk_chars": 3366,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "M05",
+      "category": "mixed",
+      "needs": "both",
+      "by_method": {
+        "vector": {
+          "3": {
+            "pages": [
+              65,
+              1,
+              17
+            ],
+            "chunk_chars": 1027,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              65,
+              1,
+              17,
+              10,
+              1
+            ],
+            "chunk_chars": 1967,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              65,
+              1,
+              17,
+              10,
+              1,
+              14,
+              3,
+              63
+            ],
+            "chunk_chars": 2954,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "bm25": {
+          "3": {
+            "pages": [
+              37,
+              87,
+              8
+            ],
+            "chunk_chars": 960,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": false
+          },
+          "5": {
+            "pages": [
+              37,
+              87,
+              8,
+              1,
+              59
+            ],
+            "chunk_chars": 1878,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              37,
+              87,
+              8,
+              1,
+              59,
+              87,
+              91,
+              50
+            ],
+            "chunk_chars": 3231,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "rrf": {
+          "3": {
+            "pages": [
+              1,
+              14,
+              8
+            ],
+            "chunk_chars": 942,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              1,
+              14,
+              8,
+              63,
+              52
+            ],
+            "chunk_chars": 1789,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              1,
+              14,
+              8,
+              63,
+              52,
+              50,
+              37,
+              65
+            ],
+            "chunk_chars": 2805,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        },
+        "interleave": {
+          "3": {
+            "pages": [
+              65,
+              37,
+              1
+            ],
+            "chunk_chars": 996,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "5": {
+            "pages": [
+              65,
+              37,
+              1,
+              87,
+              17
+            ],
+            "chunk_chars": 1886,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          },
+          "8": {
+            "pages": [
+              65,
+              37,
+              1,
+              87,
+              17,
+              8,
+              10,
+              1
+            ],
+            "chunk_chars": 2927,
+            "quote_ranks": [
+              null
+            ],
+            "evidence": "missing",
+            "first_evidence_rank": null,
+            "gold_page_hit": true
+          }
+        }
+      }
+    }
+  ]
+}
